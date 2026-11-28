@@ -3,13 +3,13 @@ import Alpine from 'alpinejs';
 import catalogSearchPage from './alpine/catalog-search-page';
 import priceRangeFilter from './alpine/price-range-filter';
 import searchForm from './alpine/search-form';
-import wishlistToggle from './alpine/wishlist-toggle';
+import searchModal from './alpine/search-modal';
 
 window.Alpine = Alpine;
 
 Alpine.data('catalogSearchPage', catalogSearchPage);
 Alpine.data('priceRangeFilter', priceRangeFilter);
 Alpine.data('searchForm', searchForm);
-Alpine.data('wishlistToggle', wishlistToggle);
+Alpine.data('searchModal', searchModal);
 
 Alpine.start();

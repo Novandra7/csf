@@ -1,4 +1,5 @@
 import { initFlowbite } from 'flowbite';
+import { recentSearchStorage } from '../services/recent-search-storage';
 
 export default function catalogSearchPage() {
     return {
@@ -7,6 +8,11 @@ export default function catalogSearchPage() {
         abortController: null,
 
         init() {
+            const initialQuery = new URLSearchParams(window.location.search).get('q');
+            if (initialQuery) {
+                recentSearchStorage.add(initialQuery);
+            }
+
             window.addEventListener('popstate', () => {
                 this.navigate(window.location.href, false);
             });
@@ -126,6 +132,11 @@ export default function catalogSearchPage() {
 
                 if (pushState) {
                     window.history.pushState({}, '', url);
+                }
+
+                const queryFromUrl = new URL(url, window.location.origin).searchParams.get('q');
+                if (queryFromUrl) {
+                    recentSearchStorage.add(queryFromUrl);
                 }
 
                 initFlowbite();
