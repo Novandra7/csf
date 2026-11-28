@@ -1,7 +1,6 @@
 {
     "agents": [
-        "claude_code",
-        "opencode"
+        "antigravity"
     ],
     "cloud": true,
     "guidelines": true,
