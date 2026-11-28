@@ -1,0 +1,80 @@
+@php
+    $popularSearches = ['Paracetamol', 'Vitamin C', 'Obat Maag'];
+@endphp
+
+<header class="sticky top-0 z-30 border-b border-line/60 bg-gradient-to-r from-hero-start to-hero-end">
+    <div class="mx-auto flex max-w-[1440px] flex-col items-center gap-4 px-4 py-8 md:px-20">
+        <a href="{{ route('catalog.index') }}" class="inline-flex items-center gap-2.5">
+            <img
+                src="{{ asset('images/catalog/brand-logo.svg') }}"
+                alt="Cahaya Sintesa Farma"
+                class="size-6 shrink-0"
+                width="24"
+                height="24"
+            >
+            <span class="text-lg font-semibold leading-[1.2] text-black sm:text-2xl">
+                CAHAYA SINTESA FARMA
+            </span>
+        </a>
+
+        <form
+            method="GET"
+            action="{{ route('catalog.search') }}"
+            x-data="searchForm(@js(request('q', '')))"
+            class="flex w-full max-w-[704px] flex-col items-center gap-4"
+        >
+            <div class="flex w-full items-center gap-3">
+                <label class="flex h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl border border-line-input bg-white px-[18px] shadow-input focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20">
+                    <span class="sr-only">Cari obat</span>
+                    <img
+                        src="{{ asset('images/catalog/icon-search-muted.svg') }}"
+                        alt=""
+                        class="size-[18px] shrink-0"
+                        width="18"
+                        height="18"
+                        aria-hidden="true"
+                    >
+                    <input
+                        type="search"
+                        name="q"
+                        x-model="query"
+                        placeholder="Cari nama obat, kandungan, atau kegunaan...."
+                        autocomplete="off"
+                        class="w-full border-0 bg-transparent p-0 text-sm leading-[1.2] text-ink placeholder:text-placeholder focus:outline-none focus:ring-0"
+                    >
+                </label>
+
+                <button
+                    type="submit"
+                    aria-label="Cari"
+                    class="flex size-[52px] shrink-0 cursor-pointer items-center justify-center rounded-xl bg-brand transition hover:bg-brand-strong focus:outline-none focus:ring-2 focus:ring-brand/40"
+                >
+                    <img
+                        src="{{ asset('images/catalog/icon-search-white.svg') }}"
+                        alt=""
+                        class="size-5"
+                        width="20"
+                        height="20"
+                        aria-hidden="true"
+                    >
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <span class="text-[13px] leading-[1.2] text-ink-soft">
+                    Pencarian populer:
+                </span>
+
+                @foreach ($popularSearches as $keyword)
+                    <button
+                        type="button"
+                        @click="applyKeyword(@js($keyword), $el.form)"
+                        class="cursor-pointer rounded-full border border-line-chip bg-white/75 px-3 py-1.5 text-xs font-medium leading-[1.2] text-ink transition hover:border-brand hover:bg-white"
+                    >
+                        {{ $keyword }}
+                    </button>
+                @endforeach
+            </div>
+        </form>
+    </div>
+</header>
