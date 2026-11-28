@@ -1,5 +1,7 @@
 import { recentSearchStorage } from '../services/recent-search-storage';
 
+const DEBOUNCE_MS = 250;
+
 export default function searchModal({
     defaultRecent = [],
     relatedKeywords = [],
@@ -16,6 +18,7 @@ export default function searchModal({
         totalResults: 0,
         isLoading: false,
         abortController: null,
+        debounceTimer: null,
         relatedKeywords,
         searchUrl,
         suggestionsUrl,
@@ -44,12 +47,9 @@ export default function searchModal({
                 this.selectedIndex = 0;
 
                 if (this.isTyping) {
-                    this.fetchSuggestions();
+                    this.scheduleFetch();
                 } else {
-                    if (this.abortController) {
-                        this.abortController.abort();
-                        this.abortController = null;
-                    }
+                    this.cancelPendingFetch();
                     this.displayedProducts = [];
                     this.totalResults = 0;
                     this.isLoading = false;
@@ -89,7 +89,30 @@ export default function searchModal({
         },
 
         close() {
+            this.cancelPendingFetch();
             this.isOpen = false;
+        },
+
+        cancelPendingFetch() {
+            if (this.debounceTimer !== null) {
+                window.clearTimeout(this.debounceTimer);
+                this.debounceTimer = null;
+            }
+
+            if (this.abortController) {
+                this.abortController.abort();
+                this.abortController = null;
+            }
+        },
+
+        scheduleFetch() {
+            this.cancelPendingFetch();
+            this.isLoading = true;
+
+            this.debounceTimer = window.setTimeout(() => {
+                this.debounceTimer = null;
+                this.fetchSuggestions();
+            }, DEBOUNCE_MS);
         },
 
         clearQuery() {
