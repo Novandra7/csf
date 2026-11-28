@@ -1,9 +1,78 @@
 @import 'tailwindcss';
+@import 'flowbite/src/themes/default';
+
+@plugin 'flowbite/plugin';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../node_modules/flowbite';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-ink: #153e3b;
+    --color-ink-muted: #5f7a76;
+    --color-ink-soft: #4a635f;
+    --color-ink-pagination: #1c403d;
+    --color-ink-category: #020a13;
+    --color-placeholder: #7a8985;
+    --color-brand: #1d746e;
+    --color-brand-strong: #1b665f;
+    --color-brand-subtle: #6b827e;
+    --color-line: #e2e9e5;
+    --color-line-input: #d5ddd9;
+    --color-line-chip: #d5e3dc;
+    --color-line-divider: #cac4d0;
+    --color-surface-page: #f7faf8;
+    --color-surface-muted: #eef3f1;
+    --color-surface-pager: #f5f5f5;
+    --color-hero-start: #eaf4ef;
+    --color-hero-end: #f5faf7;
+    --color-tile-green: #e4f1eb;
+    --color-tile-green-border: #cfe3d9;
+    --color-tile-amber: #fff1dc;
+    --color-tile-amber-border: #f6ddb6;
+    --color-notice-start: #edf6f3;
+    --color-notice-end: #dcede8;
+    --color-notice-muted: #7a9f9a;
+
+    --shadow-card: 0px 8px 24px 0px rgba(21, 62, 59, 0.07);
+    --shadow-product: 0px 8px 12px 0px rgba(21, 62, 59, 0.07);
+    --shadow-input: 0px 4px 12px 0px rgba(21, 62, 59, 0.05);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.dual-range-input {
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+.dual-range-input::-webkit-slider-thumb {
+    pointer-events: auto;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    border-radius: 9999px;
+    border: 2px solid var(--color-brand);
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(21, 62, 59, 0.25);
+    cursor: pointer;
+}
+
+.dual-range-input::-moz-range-thumb {
+    pointer-events: auto;
+    height: 16px;
+    width: 16px;
+    border-radius: 9999px;
+    border: 2px solid var(--color-brand);
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(21, 62, 59, 0.25);
+    cursor: pointer;
 }
