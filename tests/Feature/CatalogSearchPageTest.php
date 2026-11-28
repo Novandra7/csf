@@ -37,20 +37,10 @@ it('filters products by drug class and dosage form', function (): void {
         ->assertDontSee('Paracetamol Kaplet');
 });
 
-it('sorts products by lowest price first', function (): void {
-    $this->get(route('catalog.search', ['sort' => 'price_asc', 'per_page' => 12]))
+it('sorts products alphabetically when name_asc is selected', function (): void {
+    $this->get(route('catalog.search', ['sort' => 'name_asc', 'per_page' => 12]))
         ->assertSuccessful()
-        ->assertSeeInOrder(['CTM 4 mg', 'Antasida Doen', 'Paracetamol']);
-});
-
-it('filters products by min and max price range', function (): void {
-    $this->get(route('catalog.search', ['min_price' => 10000, 'max_price' => 15000, 'per_page' => 12]))
-        ->assertSuccessful()
-        ->assertSee('Paracetamol Sirup')
-        ->assertSee('Promag')
-        ->assertDontSee('Rp8.500')
-        ->assertDontSee('Paracetamol Drops')
-        ->assertSee('Rp10.000 - Rp15.000');
+        ->assertSeeInOrder(['Antasida Doen', 'CTM 4 mg', 'Ibuprofen']);
 });
 
 it('validates sort and per_page query parameters', function (): void {
@@ -75,6 +65,5 @@ it('returns live product suggestions for the search modal', function (): void {
         ->assertSuccessful()
         ->assertJsonCount(4, 'products')
         ->assertJsonPath('products.0.name', 'Paracetamol')
-        ->assertJsonPath('products.0.shortComposition', '500 mg')
-        ->assertJsonPath('products.0.formattedPrice', 'Rp8.500');
+        ->assertJsonPath('products.0.shortComposition', '500 mg');
 });

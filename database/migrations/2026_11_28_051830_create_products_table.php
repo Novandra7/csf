@@ -20,7 +20,6 @@ return new class extends Migration
             $table->string('composition');
             $table->string('drug_class')->index();
             $table->string('dosage_form');
-            $table->unsignedInteger('price');
             $table->string('unit');
             $table->unsignedInteger('stock')->default(0);
             $table->string('image_path')->nullable();

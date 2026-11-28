@@ -39,16 +39,7 @@
             </p>
         </div>
 
-        <div class="mt-auto space-y-2 sm:space-y-2.5">
-            <div class="flex flex-wrap items-baseline gap-1.5 sm:gap-2">
-                <span class="text-base font-semibold leading-[1.2] text-brand-strong sm:text-2xl">
-                    {{ $product->formattedPrice() }}
-                </span>
-                <span class="text-[11px] leading-[1.2] text-brand-subtle">
-                    per {{ $product->unit }}
-                </span>
-            </div>
-
+        <div class="mt-auto">
             <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[10px] font-medium leading-[1.2] sm:text-[11px]">
                 @if ($product->isInStock())
                     <span class="inline-flex items-center gap-1.5 text-brand-strong">

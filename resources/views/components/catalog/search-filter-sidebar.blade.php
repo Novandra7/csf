@@ -17,7 +17,6 @@
     method="GET"
     action="{{ route('catalog.search') }}"
     @submit.prevent="submitForm($el)"
-    x-data="priceRangeFilter({ minPrice: {{ $filter->minPrice }}, maxPrice: {{ $filter->maxPrice }} })"
     class="flex flex-col gap-5"
 >
     @if ($filter->query !== '')
@@ -213,54 +212,6 @@
             <span class="h-[22px] w-[40px] rounded-full bg-line-input transition peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40 after:absolute after:top-[2px] after:left-[2px] after:size-[18px] after:rounded-full after:bg-white after:shadow-xs after:transition-all peer-checked:after:translate-x-[18px]"></span>
         </span>
     </label>
-
-    <div class="h-px w-full bg-[#dfe8e3]"></div>
-
-    <div class="space-y-3">
-        <span class="block text-[13px] font-semibold leading-[1.2] text-ink">
-            Rentang harga
-        </span>
-
-        <div class="relative flex h-5 w-full items-center">
-            <div class="h-1 w-full rounded-full bg-line-input"></div>
-            <div
-                class="absolute h-1 rounded-full bg-brand"
-                :style="`left: ${minPercent()}%; right: ${100 - maxPercent()}%`"
-            ></div>
-
-            <input
-                type="range"
-                name="min_price"
-                :min="minLimit"
-                :max="maxLimit"
-                :step="step"
-                x-model.number="minPrice"
-                @input="clampMin()"
-                @if ($autoSubmit) @change="submitForm($el.form)" @endif
-                aria-label="Harga minimum"
-                class="dual-range-input absolute inset-0 h-5 w-full"
-                :class="minPrice > maxLimit - 5000 ? 'z-30' : 'z-10'"
-            >
-
-            <input
-                type="range"
-                name="max_price"
-                :min="minLimit"
-                :max="maxLimit"
-                :step="step"
-                x-model.number="maxPrice"
-                @input="clampMax()"
-                @if ($autoSubmit) @change="submitForm($el.form)" @endif
-                aria-label="Harga maksimum"
-                class="dual-range-input absolute inset-0 z-20 h-5 w-full"
-            >
-        </div>
-
-        <div class="flex items-center justify-between text-xs leading-[1.2] text-ink-soft">
-            <span x-text="formatRupiah(minPrice)">Rp{{ number_format($filter->minPrice, 0, ',', '.') }}</span>
-            <span x-text="formatRupiah(maxPrice)">Rp{{ number_format($filter->maxPrice, 0, ',', '.') }}</span>
-        </div>
-    </div>
 
     @if ($mode === 'mobile')
         <div class="flex items-center gap-3 border-t border-[#dfe8e3] pt-4">

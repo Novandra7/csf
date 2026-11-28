@@ -12,18 +12,12 @@ final readonly class ProductData
         public string $composition,
         public DrugClass $drugClass,
         public string $dosageForm,
-        public int $price,
         public string $unit,
         public int $stock,
         public string $imageUrl,
         public string $categorySlug = 'demam-nyeri',
         public ?string $imageBgClass = null,
     ) {}
-
-    public function formattedPrice(): string
-    {
-        return 'Rp'.number_format($this->price, 0, ',', '.');
-    }
 
     public function isInStock(): bool
     {

@@ -74,17 +74,12 @@ final class PlaceholderProductRepository implements ProductRepository
                 return false;
             }
 
-            if ($product->price < $filter->minPrice || $product->price > $filter->maxPrice) {
-                return false;
-            }
-
             return true;
         });
 
         $sorted = match ($filter->sort) {
-            'price_asc' => $items->sortBy('price')->values(),
-            'price_desc' => $items->sortByDesc('price')->values(),
             'name_asc' => $items->sortBy('name', SORT_NATURAL | SORT_FLAG_CASE)->values(),
+            'name_desc' => $items->sortByDesc('name', SORT_NATURAL | SORT_FLAG_CASE)->values(),
             default => $items->values(),
         };
 
@@ -149,7 +144,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 500 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Tablet',
-                price: 8500,
                 unit: 'strip',
                 stock: 42,
                 imageUrl: $placeholderImage,
@@ -161,7 +155,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 120 mg/5 ml',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Sirup',
-                price: 14000,
                 unit: 'botol',
                 stock: 18,
                 imageUrl: $placeholderImage,
@@ -174,7 +167,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 650 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Tablet',
-                price: 11500,
                 unit: 'strip',
                 stock: 27,
                 imageUrl: $placeholderImage,
@@ -186,7 +178,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 100 mg/ml',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Drops',
-                price: 19000,
                 unit: 'botol',
                 stock: 9,
                 imageUrl: $placeholderImage,
@@ -198,7 +189,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 160 mg/5 ml',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Sirup',
-                price: 16500,
                 unit: 'botol',
                 stock: 35,
                 imageUrl: $placeholderImage,
@@ -210,7 +200,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 500 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Kaplet',
-                price: 9000,
                 unit: 'strip',
                 stock: 12,
                 imageUrl: $placeholderImage,
@@ -222,7 +211,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Ibuprofen 400 mg',
                 drugClass: DrugClass::ObatBebasTerbatas,
                 dosageForm: 'Tablet',
-                price: 12000,
                 unit: 'strip',
                 stock: 36,
                 imageUrl: $placeholderImage,
@@ -234,7 +222,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Succus Liquiritiae 167 mg, Paracetamol 150 mg',
                 drugClass: DrugClass::ObatBebasTerbatas,
                 dosageForm: 'Sirup',
-                price: 19500,
                 unit: 'botol',
                 stock: 31,
                 imageUrl: $placeholderImage,
@@ -246,7 +233,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Hydrotalcite 200 mg, Mg(OH)2 150 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Tablet',
-                price: 10500,
                 unit: 'strip',
                 stock: 58,
                 imageUrl: $placeholderImage,
@@ -258,7 +244,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Al(OH)3 200 mg, Mg(OH)2 200 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Tablet',
-                price: 6000,
                 unit: 'strip',
                 stock: 64,
                 imageUrl: $placeholderImage,
@@ -270,7 +255,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Chlorpheniramine Maleate 4 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Tablet',
-                price: 5500,
                 unit: 'strip',
                 stock: 48,
                 imageUrl: $placeholderImage,
@@ -282,7 +266,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Ascorbic Acid 500 mg',
                 drugClass: DrugClass::Suplemen,
                 dosageForm: 'Tablet',
-                price: 14000,
                 unit: 'strip',
                 stock: 75,
                 imageUrl: $placeholderImage,

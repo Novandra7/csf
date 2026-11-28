@@ -9,7 +9,8 @@ it('renders the catalog page with default pagination', function (): void {
         ->assertSuccessful()
         ->assertSee('Katalog Produk')
         ->assertSee('Kategori Kesehatan')
-        ->assertSee('Rp8.500')
+        ->assertSee('Paracetamol 500 mg')
+        ->assertDontSee('Rp8.500')
         ->assertSee('Menampilkan 1-8 dari 12 produk');
 });
 

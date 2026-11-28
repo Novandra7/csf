@@ -88,13 +88,6 @@ class CatalogSearchController extends Controller
             ];
         }
 
-        if ($filter->minPrice > 0 || $filter->maxPrice < 50000) {
-            $chips[] = [
-                'label' => 'Rp'.number_format($filter->minPrice, 0, ',', '.').' - Rp'.number_format($filter->maxPrice, 0, ',', '.'),
-                'remove_url' => $this->buildUrl($filter, $perPage, clearPriceRange: true),
-            ];
-        }
-
         return $chips;
     }
 
@@ -106,7 +99,6 @@ class CatalogSearchController extends Controller
         ?string $removeDrugClass = null,
         ?string $removeDosageForm = null,
         bool $clearInStock = false,
-        bool $clearPriceRange = false,
     ): string {
         $params = [];
 
@@ -144,16 +136,6 @@ class CatalogSearchController extends Controller
 
             if ($filter->inStockOnly && ! $clearInStock) {
                 $params['in_stock'] = 1;
-            }
-
-            if (! $clearPriceRange) {
-                if ($filter->minPrice > 0) {
-                    $params['min_price'] = $filter->minPrice;
-                }
-
-                if ($filter->maxPrice < 50000) {
-                    $params['max_price'] = $filter->maxPrice;
-                }
             }
         }
 

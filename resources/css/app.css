@@ -45,34 +45,3 @@
 [x-cloak] {
     display: none !important;
 }
-
-.dual-range-input {
-    pointer-events: none;
-    -webkit-appearance: none;
-    appearance: none;
-    background: transparent;
-}
-
-.dual-range-input::-webkit-slider-thumb {
-    pointer-events: auto;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 16px;
-    width: 16px;
-    border-radius: 9999px;
-    border: 2px solid var(--color-brand);
-    background-color: #ffffff;
-    box-shadow: 0 1px 3px rgba(21, 62, 59, 0.25);
-    cursor: pointer;
-}
-
-.dual-range-input::-moz-range-thumb {
-    pointer-events: auto;
-    height: 16px;
-    width: 16px;
-    border-radius: 9999px;
-    border: 2px solid var(--color-brand);
-    background-color: #ffffff;
-    box-shadow: 0 1px 3px rgba(21, 62, 59, 0.25);
-    cursor: pointer;
-}

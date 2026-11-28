@@ -53,14 +53,6 @@
                     <input type="hidden" name="in_stock" value="1">
                 @endif
 
-                @if ($filter->minPrice > 0)
-                    <input type="hidden" name="min_price" value="{{ $filter->minPrice }}">
-                @endif
-
-                @if ($filter->maxPrice < 50000)
-                    <input type="hidden" name="max_price" value="{{ $filter->maxPrice }}">
-                @endif
-
                 @if ($filter->sort !== 'relevant')
                     <input type="hidden" name="sort" value="{{ $filter->sort }}">
                 @endif

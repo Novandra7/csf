@@ -15,8 +15,6 @@ final readonly class CatalogSearchFilter
         public array $drugClasses = [],
         public array $dosageForms = [],
         public bool $inStockOnly = false,
-        public int $minPrice = 0,
-        public int $maxPrice = 50000,
         public string $sort = 'relevant',
     ) {}
 
@@ -27,10 +25,6 @@ final readonly class CatalogSearchFilter
             + count($this->dosageForms);
 
         if ($this->inStockOnly) {
-            $count++;
-        }
-
-        if ($this->minPrice > 0 || $this->maxPrice < 50000) {
             $count++;
         }
 

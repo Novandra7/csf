@@ -266,17 +266,6 @@
                                         class="truncate text-xs leading-[1.2] text-ink-soft"
                                         x-text="product.shortComposition"
                                     ></p>
-
-                                    <div class="flex items-baseline gap-1.5 pt-0.5">
-                                        <span
-                                            class="text-[15px] font-semibold leading-[1.2] text-brand"
-                                            x-text="product.formattedPrice"
-                                        ></span>
-                                        <span
-                                            class="text-[11px] leading-[1.2] text-placeholder"
-                                            x-text="'per ' + product.unit"
-                                        ></span>
-                                    </div>
                                 </div>
                             </div>
                         </template>

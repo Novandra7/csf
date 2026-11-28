@@ -29,14 +29,6 @@ export default function catalogSearchPage() {
                     continue;
                 }
 
-                if (key === 'min_price' && value === '0') {
-                    continue;
-                }
-
-                if (key === 'max_price' && value === '50000') {
-                    continue;
-                }
-
                 if (key === 'sort' && value === 'relevant') {
                     continue;
                 }

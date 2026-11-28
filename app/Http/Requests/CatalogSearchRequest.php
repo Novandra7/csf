@@ -42,9 +42,8 @@ class CatalogSearchRequest extends FormRequest
      */
     public const array SORT_OPTIONS = [
         'relevant' => 'Paling relevan',
-        'price_asc' => 'Harga terendah',
-        'price_desc' => 'Harga tertinggi',
         'name_asc' => 'Nama A-Z',
+        'name_desc' => 'Nama Z-A',
     ];
 
     /**
@@ -71,8 +70,6 @@ class CatalogSearchRequest extends FormRequest
             'dosage_forms' => ['sometimes', 'array'],
             'dosage_forms.*' => ['string', Rule::in(self::DOSAGE_FORMS)],
             'in_stock' => ['sometimes', 'boolean'],
-            'min_price' => ['sometimes', 'integer', 'min:0', 'max:50000'],
-            'max_price' => ['sometimes', 'integer', 'min:0', 'max:50000'],
             'sort' => ['sometimes', 'string', Rule::in(array_keys(self::SORT_OPTIONS))],
             'per_page' => ['sometimes', 'integer', Rule::in(self::PER_PAGE_OPTIONS)],
             'page' => ['sometimes', 'integer', 'min:1'],
@@ -82,8 +79,6 @@ class CatalogSearchRequest extends FormRequest
     public function toFilter(): CatalogSearchFilter
     {
         $validated = $this->validated();
-        $rawMin = (int) ($validated['min_price'] ?? 0);
-        $rawMax = (int) ($validated['max_price'] ?? 50000);
 
         return new CatalogSearchFilter(
             query: trim((string) ($validated['q'] ?? '')),
@@ -91,8 +86,6 @@ class CatalogSearchRequest extends FormRequest
             drugClasses: array_values($validated['drug_classes'] ?? []),
             dosageForms: array_values($validated['dosage_forms'] ?? []),
             inStockOnly: (bool) ($validated['in_stock'] ?? false),
-            minPrice: min($rawMin, $rawMax),
-            maxPrice: max($rawMin, $rawMax),
             sort: (string) ($validated['sort'] ?? 'relevant'),
         );
     }
