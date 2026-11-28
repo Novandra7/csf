@@ -90,7 +90,7 @@
                         @if ($products->isNotEmpty())
                             <div class="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-3">
                                 @foreach ($products as $product)
-                                    <x-catalog.product-card :product="$product" :show-wishlist="true" />
+                                    <x-catalog.product-card :product="$product" />
                                 @endforeach
                             </div>
 

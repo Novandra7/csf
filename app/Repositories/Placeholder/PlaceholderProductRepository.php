@@ -166,7 +166,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 stock: 18,
                 imageUrl: $placeholderImage,
                 categorySlug: 'demam-nyeri',
-                isSaved: true,
                 imageBgClass: 'bg-[#7cc4be]',
             ),
             new ProductData(

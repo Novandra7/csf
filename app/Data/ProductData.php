@@ -17,7 +17,6 @@ final readonly class ProductData
         public int $stock,
         public string $imageUrl,
         public string $categorySlug = 'demam-nyeri',
-        public bool $isSaved = false,
         public ?string $imageBgClass = null,
     ) {}
 

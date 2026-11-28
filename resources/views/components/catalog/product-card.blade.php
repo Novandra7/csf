@@ -1,39 +1,15 @@
 @props([
     'product',
-    'showWishlist' => false,
 ])
 
 <article class="flex min-w-0 flex-col gap-3.5 rounded-3xl border border-line bg-white p-3.5 shadow-product transition hover:border-brand/30 sm:gap-5 sm:p-[21px]">
-    <div class="{{ $product->imageBgClass ?? 'bg-surface-muted' }} relative flex h-[128px] w-full items-center justify-center overflow-hidden rounded-2xl p-2.5 sm:h-[216px] sm:p-3">
+    <div class="{{ $product->imageBgClass ?? 'bg-surface-muted' }} flex h-[128px] w-full items-center justify-center overflow-hidden rounded-2xl p-2.5 sm:h-[216px] sm:p-3">
         <img
             src="{{ $product->imageUrl }}"
             alt="{{ $product->name }}"
             class="max-h-full max-w-full object-contain"
             loading="lazy"
         >
-
-        @if ($showWishlist)
-            {{-- shortcut: state simpan masih client-side Alpine sebelum tabel saved_products aktif --}}
-            <button
-                type="button"
-                x-data="wishlistToggle(@js($product->isSaved))"
-                @click.prevent="toggle()"
-                :aria-pressed="saved.toString()"
-                aria-label="Simpan {{ $product->name }}"
-                class="absolute top-2.5 right-2.5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-white shadow-xs transition hover:scale-105 lg:hidden"
-            >
-                <svg
-                    class="size-4 transition"
-                    :class="saved ? 'fill-[#e0524c] text-[#e0524c]' : 'fill-none text-ink'"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                >
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
-                </svg>
-            </button>
-        @endif
     </div>
 
     <div class="flex min-w-0 flex-1 flex-col gap-2.5 sm:gap-3.5">
