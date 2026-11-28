@@ -15,5 +15,6 @@
     </div>
 
     <x-site.footer />
+    <x-catalog.search-modal />
 </body>
 </html>

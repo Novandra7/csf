@@ -29,3 +29,13 @@ it('validates allowed per_page values', function (): void {
     $this->get(route('catalog.index', ['per_page' => 999]))
         ->assertSessionHasErrors('per_page');
 });
+
+it('includes the interactive search modal markup on the catalog page', function (): void {
+    $this->get(route('catalog.index'))
+        ->assertSuccessful()
+        ->assertSee('PENCARIAN TERAKHIR')
+        ->assertSee('PENCARIAN POPULER')
+        ->assertSee('TELUSURI KATEGORI')
+        ->assertSee('KATA KUNCI TERKAIT')
+        ->assertSee('Ketik minimal 2 huruf');
+});

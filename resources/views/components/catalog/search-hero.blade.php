@@ -86,9 +86,11 @@
                         type="search"
                         name="q"
                         x-model="query"
+                        @click="openModal()"
+                        @focus="$el.blur(); openModal()"
                         placeholder="Cari nama obat, kandungan, atau kegunaan...."
                         autocomplete="off"
-                        class="w-full border-0 bg-transparent p-0 text-sm leading-[1.2] text-ink placeholder:text-placeholder focus:outline-none focus:ring-0"
+                        class="w-full cursor-pointer border-0 bg-transparent p-0 text-sm leading-[1.2] text-ink placeholder:text-placeholder focus:outline-none focus:ring-0"
                     >
                 </label>
 

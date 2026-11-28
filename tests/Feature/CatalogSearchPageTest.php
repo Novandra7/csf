@@ -60,3 +60,21 @@ it('validates sort and per_page query parameters', function (): void {
     $this->get(route('catalog.search', ['per_page' => 999]))
         ->assertSessionHasErrors('per_page');
 });
+
+it('includes the interactive search modal markup on the search results page', function (): void {
+    $this->get(route('catalog.search', ['q' => 'para']))
+        ->assertSuccessful()
+        ->assertSee('PENCARIAN TERAKHIR')
+        ->assertSee('PENCARIAN POPULER')
+        ->assertSee('TELUSURI KATEGORI')
+        ->assertSee('KATA KUNCI TERKAIT');
+});
+
+it('returns live product suggestions for the search modal', function (): void {
+    $this->getJson(route('catalog.suggestions', ['q' => 'para']))
+        ->assertSuccessful()
+        ->assertJsonCount(4, 'products')
+        ->assertJsonPath('products.0.name', 'Paracetamol')
+        ->assertJsonPath('products.0.shortComposition', '500 mg')
+        ->assertJsonPath('products.0.formattedPrice', 'Rp8.500');
+});
