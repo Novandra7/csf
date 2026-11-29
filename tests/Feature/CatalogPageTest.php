@@ -8,7 +8,10 @@ it('renders the catalog page with default pagination', function (): void {
     $this->get(route('catalog.index'))
         ->assertSuccessful()
         ->assertSee('Katalog Produk')
-        ->assertSee('Kategori Kesehatan')
+        ->assertSee('Kategori Produk')
+        ->assertSee('Obat Herbal')
+        ->assertSee('Stok aman')
+        ->assertSee('PT. Cahaya Sintesa Farma')
         ->assertSee('Paracetamol 500 mg')
         ->assertDontSee('Rp8.500')
         ->assertSee('Menampilkan 1-8 dari 12 produk');

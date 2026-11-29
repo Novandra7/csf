@@ -1,27 +1,29 @@
 <section aria-labelledby="procurement-notice-heading">
-    <div class="flex flex-col items-start gap-5 rounded-[25px] bg-gradient-to-r from-notice-start to-notice-end p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
-        <div
-            class="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-brand shadow-card"
-            aria-hidden="true"
-        >
-            <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25h1.5v5.25m-.75-9h.008v.008H12V7.5Zm9 4.5a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-        </div>
-
-        <div class="space-y-3 sm:space-y-4">
-            <p class="text-xs leading-[1.2] tracking-[0.1em] text-notice-muted uppercase sm:text-base">
+    <div class="relative flex items-center overflow-hidden rounded-[25px] bg-[radial-gradient(ellipse_at_78%_44%,#e2574c_0%,#e3423c_35%,#e32d2d_70%)] p-6 shadow-[0px_4px_5px_rgba(0,0,0,0.2)] sm:p-8">
+        <div class="relative z-10 max-w-[764px] space-y-3 sm:space-y-5">
+            <p class="text-xs leading-[1.2] tracking-[1.6px] text-white uppercase sm:text-base">
                 PANDUAN PENGADAAN
             </p>
             <h2
                 id="procurement-notice-heading"
-                class="text-xl font-semibold leading-[1.2] text-black md:text-[32px]"
+                class="text-xl font-bold leading-[1.2] text-white sm:text-2xl md:text-[36px]"
             >
                 Pastikan pengadaan obat sesuai regulasi
             </h2>
-            <p class="text-sm leading-[1.4] text-notice-muted sm:text-base sm:leading-[1.2]">
+            <p class="text-sm leading-[1.35] text-white/95 sm:text-base md:text-[20px] md:leading-[1.2]">
                 Pastikan izin apotek Anda masih berlaku dan cek kembali pesanan saat barang tiba. Hubungi kami jika ada yang perlu dibantu.
             </p>
+        </div>
+
+        <div
+            aria-hidden="true"
+            class="pointer-events-none absolute -top-8 right-0 hidden h-[380px] w-[449px] select-none lg:block"
+        >
+            <img
+                src="{{ asset('images/catalog/procurement-illustration.png') }}"
+                alt=""
+                class="h-full w-full object-contain object-right"
+            >
         </div>
     </div>
 </section>

@@ -1,24 +1,49 @@
-<footer class="border-t border-line bg-white">
-    <div class="mx-auto flex max-w-[1440px] flex-col items-center gap-3 px-4 py-6 text-center md:flex-row md:justify-between md:px-14 md:text-left">
-        <a href="{{ route('catalog.index') }}" class="inline-flex items-center gap-2.5">
+<footer class="border-t border-line bg-footer-bg">
+    <div class="mx-auto flex max-w-[1440px] flex-col gap-8 px-4 py-8 md:px-14 md:py-12 lg:flex-row lg:items-start lg:gap-[72px]">
+        <a href="{{ route('catalog.index') }}" class="inline-flex shrink-0 items-center gap-3.5">
             <img
-                src="{{ asset('images/catalog/brand-logo.svg') }}"
-                alt="Cahaya Sintesa Farma"
-                class="size-6 shrink-0"
-                width="24"
-                height="24"
+                src="{{ asset('images/catalog/logo-csf.png') }}"
+                alt="PT. Cahaya Sintesa Farma"
+                class="h-[50px] w-[62px] shrink-0 object-contain"
+                width="62"
+                height="50"
             >
-            <span class="text-base font-semibold leading-[1.2] text-black">
-                CAHAYA SINTESA FARMA
+            <span class="text-[17px] font-semibold leading-[1.25] text-ink">
+                PT. Cahaya Sintesa Farma
             </span>
         </a>
 
-        <p class="text-xs leading-[1.4] text-ink-soft">
-            Informasi di situs ini tidak menggantikan konsultasi medis profesional
-        </p>
+        <div class="min-w-0 flex-1 space-y-2.5">
+            <p class="text-[11px] font-semibold leading-[1.2] tracking-[1.32px] text-brand uppercase">
+                ALAMAT
+            </p>
+            <p class="text-[13px] leading-[1.65] text-ink-soft">
+                JL. KS. Tubun, Nomor 36, Desa/Kelurahan Dadi Mulya, Kec. Samarinda Ulu, Kota Samarinda, Provinsi Kalimantan Timur.
+            </p>
+        </div>
 
-        <p class="text-xs leading-[1.4] text-ink-soft">
-            &copy; 2025 PT Cahaya Sintesa Farma
-        </p>
+        <div class="shrink-0 space-y-2.5 lg:w-[150px]">
+            <p class="text-[11px] font-semibold leading-[1.2] tracking-[1.32px] text-brand uppercase">
+                KONTAK
+            </p>
+            <div class="space-y-0.5 leading-[1.3]">
+                <p class="text-xs text-ink-muted">Whatsapp</p>
+                <p class="text-[15px] font-semibold text-ink">081234567890</p>
+            </div>
+        </div>
+
+        <div class="shrink-0 space-y-2.5 lg:w-[230px]">
+            <p class="text-[11px] font-semibold leading-[1.2] tracking-[1.32px] text-brand uppercase">
+                PERIZINAN
+            </p>
+            <div class="space-y-0.5 leading-[1.3]">
+                <p class="text-xs text-ink-muted">Izin PBF</p>
+                <p class="text-[15px] font-semibold text-ink">91202132400670001</p>
+            </div>
+            <div class="space-y-0.5 leading-[1.3]">
+                <p class="text-xs text-ink-muted">Izin PBAK</p>
+                <p class="text-[15px] font-semibold text-ink">000000000000000</p>
+            </div>
+        </div>
     </div>
 </footer>

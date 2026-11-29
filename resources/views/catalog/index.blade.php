@@ -8,24 +8,24 @@
                 title="Semua Katalog"
                 description="Lihat seluruh obat dalam satu daftar lengkap, lalu saring sesuai kebutuhan."
                 :href="route('catalog.search')"
-                tone="green"
-                :icon="asset('images/catalog/icon-catalog-grid.svg')"
-                :arrow-icon="asset('images/catalog/icon-arrow-right-green.svg')"
+                tone="coral"
+                :icon="asset('images/catalog/menu-catalog-pill.png')"
+                :arrow-icon="asset('images/catalog/icon-arrow-right-coral.svg')"
             />
 
             <x-catalog.menu-card
                 title="Berdasarkan Pabrik Obat"
                 description="Telusuri obat berdasarkan produsen atau pabrik pembuatnya."
                 href="#"
-                tone="amber"
-                :icon="asset('images/catalog/icon-factory.svg')"
-                :arrow-icon="asset('images/catalog/icon-arrow-right-amber.svg')"
+                tone="blue"
+                :icon="asset('images/catalog/menu-factory-pharmacy.png')"
+                :arrow-icon="asset('images/catalog/icon-arrow-right-blue.svg')"
             />
         </section>
 
         <section aria-labelledby="catalog-products-heading" class="space-y-6">
             <div class="space-y-2 md:space-y-3">
-                <p class="text-xs leading-[1.2] tracking-[0.1em] text-black uppercase sm:text-base">
+                <p class="text-xs leading-[1.2] tracking-[0.1em] text-brand uppercase sm:text-base">
                     PRODUK KAMI
                 </p>
                 <h1
@@ -56,7 +56,7 @@
                 id="health-categories-heading"
                 class="text-2xl font-semibold leading-[1.2] text-black md:text-[32px]"
             >
-                Kategori Kesehatan
+                Kategori Produk
             </h2>
 
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
