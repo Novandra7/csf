@@ -51,7 +51,7 @@
                     class="flex size-7 cursor-pointer items-center justify-center rounded-lg bg-surface-pager text-ink-soft hover:text-ink"
                 >
                     <img
-                        src="{{ asset('images/catalog/icon-x.svg') }}"
+                        src="{{ asset('images/catalog/icon-x-warm.svg') }}"
                         alt=""
                         class="size-3"
                         width="12"
@@ -63,7 +63,7 @@
         </div>
     </div>
 
-    <div class="h-px w-full bg-[#dfe8e3]"></div>
+    <div class="h-px w-full bg-[#ede3de]"></div>
 
     <fieldset class="space-y-3">
         <legend class="text-[13px] font-semibold leading-[1.2] text-ink">
@@ -85,7 +85,7 @@
                             @if ($autoSubmit) @change="submitForm($el.form)" @endif
                             class="peer sr-only"
                         >
-                        <span class="flex size-[18px] items-center justify-center rounded-[5px] border border-[#c8d6d0] bg-white transition peer-checked:border-brand peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
+                        <span class="flex size-[18px] items-center justify-center rounded-[5px] border border-[#e5d5cf] bg-white transition peer-checked:border-brand peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
                             <img
                                 src="{{ asset('images/catalog/icon-check.svg') }}"
                                 alt=""
@@ -101,7 +101,7 @@
                         </span>
                     </span>
                     <span @class([
-                        'min-w-0 flex-1 text-[13px] leading-[1.2] text-[#3d5551]',
+                        'min-w-0 flex-1 text-[13px] leading-[1.2] text-ink-soft',
                         'font-medium' => $checked,
                     ])>
                         {{ $label }}
@@ -114,7 +114,7 @@
         </div>
     </fieldset>
 
-    <div class="h-px w-full bg-[#dfe8e3]"></div>
+    <div class="h-px w-full bg-[#ede3de]"></div>
 
     <fieldset class="space-y-3">
         <legend class="text-[13px] font-semibold leading-[1.2] text-ink">
@@ -136,7 +136,7 @@
                             @if ($autoSubmit) @change="submitForm($el.form)" @endif
                             class="peer sr-only"
                         >
-                        <span class="flex size-[18px] items-center justify-center rounded-[5px] border border-[#c8d6d0] bg-white transition peer-checked:border-brand peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
+                        <span class="flex size-[18px] items-center justify-center rounded-[5px] border border-[#e5d5cf] bg-white transition peer-checked:border-brand peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
                             <img
                                 src="{{ asset('images/catalog/icon-check.svg') }}"
                                 alt=""
@@ -152,7 +152,7 @@
                         </span>
                     </span>
                     <span @class([
-                        'min-w-0 flex-1 text-[13px] leading-[1.2] text-[#3d5551]',
+                        'min-w-0 flex-1 text-[13px] leading-[1.2] text-ink-soft',
                         'font-medium' => $checked,
                     ])>
                         {{ $label }}
@@ -165,7 +165,7 @@
         </div>
     </fieldset>
 
-    <div class="h-px w-full bg-[#dfe8e3]"></div>
+    <div class="h-px w-full bg-[#ede3de]"></div>
 
     <fieldset class="space-y-3">
         <legend class="text-[13px] font-semibold leading-[1.2] text-ink">
@@ -186,7 +186,7 @@
                         @if ($autoSubmit) @change="submitForm($el.form)" @endif
                         class="peer sr-only"
                     >
-                    <span class="inline-flex items-center rounded-full border border-line-chip bg-white px-3.5 py-2 text-[13px] font-medium leading-[1.2] text-[#3d5551] transition hover:border-brand peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white">
+                    <span class="inline-flex items-center rounded-full border border-line-chip bg-white px-3.5 py-2 text-[13px] font-medium leading-[1.2] text-ink-soft transition hover:border-brand peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white">
                         {{ $form }}
                     </span>
                 </label>
@@ -194,7 +194,7 @@
         </div>
     </fieldset>
 
-    <div class="h-px w-full bg-[#dfe8e3]"></div>
+    <div class="h-px w-full bg-[#ede3de]"></div>
 
     <label class="flex cursor-pointer items-center justify-between gap-3">
         <span class="text-[13px] font-semibold leading-[1.2] text-ink">
@@ -214,7 +214,7 @@
     </label>
 
     @if ($mode === 'mobile')
-        <div class="flex items-center gap-3 border-t border-[#dfe8e3] pt-4">
+        <div class="flex items-center gap-3 border-t border-[#ede3de] pt-4">
             <a
                 href="{{ $clearAllUrl }}"
                 data-search-nav

@@ -21,7 +21,7 @@
             x-show="isOpen"
             x-transition.opacity
             @click="close()"
-            class="fixed inset-0 bg-[#0d2624]/45 backdrop-blur-[4px]"
+            class="fixed inset-0 bg-[#1f1918]/50 backdrop-blur-[3px]"
         ></div>
 
         <div
@@ -32,12 +32,12 @@
             x-transition:leave="transition ease-in duration-100"
             x-transition:leave-start="opacity-100 scale-100"
             x-transition:leave-end="opacity-0 scale-95"
-            class="relative z-10 w-full max-w-[358px] overflow-hidden rounded-[20px] border border-line bg-white shadow-[0px_12px_32px_0px_rgba(13,38,36,0.3)] md:max-w-[720px] md:rounded-[24px] md:shadow-[0px_24px_60px_0px_rgba(21,62,59,0.18)]"
+            class="relative z-10 w-full max-w-[358px] overflow-hidden rounded-[20px] border border-line bg-white shadow-[0px_12px_32px_0px_rgba(31,25,24,0.22)] md:max-w-[720px] md:rounded-[24px] md:shadow-[0px_24px_60px_0px_rgba(21,62,59,0.18)]"
         >
             {{-- Modal search bar --}}
             <div class="flex items-center gap-2.5 px-4 py-3.5 md:gap-3.5 md:px-6 md:py-[18px]">
                 <img
-                    src="{{ asset('images/catalog/icon-search-teal.svg') }}"
+                    src="{{ asset('images/catalog/icon-search-coral.svg') }}"
                     alt=""
                     class="size-[22px] shrink-0"
                     width="22"
@@ -64,10 +64,10 @@
                     x-show="query.length > 0"
                     @click="clearQuery()"
                     aria-label="Hapus kata kunci"
-                    class="hidden size-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#eef4f1] transition hover:bg-tile-green md:flex"
+                    class="hidden size-6 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f6eeea] transition hover:bg-tile-coral md:flex"
                 >
                     <img
-                        src="{{ asset('images/catalog/icon-x.svg') }}"
+                        src="{{ asset('images/catalog/icon-x-warm.svg') }}"
                         alt=""
                         class="size-3"
                         width="12"
@@ -81,10 +81,10 @@
                     type="button"
                     @click="clearOrClose()"
                     aria-label="Hapus atau tutup pencarian"
-                    class="flex size-[22px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#e6efec] transition hover:bg-tile-green md:hidden"
+                    class="flex size-[22px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f6eeea] transition hover:bg-tile-coral md:hidden"
                 >
                     <img
-                        src="{{ asset('images/catalog/icon-x.svg') }}"
+                        src="{{ asset('images/catalog/icon-x-warm.svg') }}"
                         alt=""
                         class="size-3"
                         width="12"
@@ -97,20 +97,20 @@
                 <button
                     type="button"
                     @click="close()"
-                    class="hidden shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[#dfe8e3] bg-white px-[7px] py-1 text-[11px] font-medium leading-[1.2] text-ink-soft transition hover:border-brand hover:text-ink md:inline-flex"
+                    class="hidden shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[#ede3de] bg-white px-[7px] py-1 text-[11px] font-medium leading-[1.2] text-ink-soft transition hover:border-brand hover:text-ink md:inline-flex"
                 >
                     Esc
                 </button>
             </div>
 
-            <div class="h-px w-full bg-[#dfe8e3]"></div>
+            <div class="h-px w-full bg-[#ede3de]"></div>
 
             {{-- State 1: Awal (query < 2 chars) --}}
             <div x-show="!isTyping">
                 <div class="flex flex-col gap-5 p-4 md:gap-6 md:p-6">
                     <div x-show="recentSearches.length > 0" class="flex flex-col gap-1.5">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#4f8a80] uppercase">
+                            <span class="text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#d9604f] uppercase">
                                 PENCARIAN TERAKHIR
                             </span>
                             <button
@@ -125,9 +125,9 @@
                         <div class="flex flex-col gap-1">
                             <template x-for="item in recentSearches" :key="item">
                                 <div class="flex items-center gap-3 rounded-xl px-0 py-1.5 transition hover:bg-surface-page md:px-3 md:py-2">
-                                    <div class="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-[#eef4f1] md:size-9">
+                                    <div class="flex size-[34px] shrink-0 items-center justify-center rounded-[10px] bg-[#f6eeea] md:size-9">
                                         <img
-                                            src="{{ asset('images/catalog/icon-clock.svg') }}"
+                                            src="{{ asset('images/catalog/icon-clock-warm.svg') }}"
                                             alt=""
                                             class="size-[18px]"
                                             width="18"
@@ -148,7 +148,7 @@
                                         class="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-soft transition hover:bg-surface-pager hover:text-ink"
                                     >
                                         <img
-                                            src="{{ asset('images/catalog/icon-x.svg') }}"
+                                            src="{{ asset('images/catalog/icon-x-warm.svg') }}"
                                             alt=""
                                             class="size-3.5"
                                             width="14"
@@ -162,7 +162,7 @@
                     </div>
 
                     <div class="flex flex-col gap-3">
-                        <span class="text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#4f8a80] uppercase">
+                        <span class="text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#d9604f] uppercase">
                             PENCARIAN POPULER
                         </span>
                         <div class="flex flex-wrap gap-2">
@@ -170,10 +170,10 @@
                                 <button
                                     type="button"
                                     @click="goToSearch(@js($popular))"
-                                    class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-chip bg-white py-2 pr-3.5 pl-2.5 text-[13px] font-medium leading-[1.2] text-[#3d5551] transition hover:border-brand hover:text-ink"
+                                    class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-chip bg-white py-2 pr-3.5 pl-2.5 text-[13px] font-medium leading-[1.2] text-ink-soft transition hover:border-brand hover:text-ink"
                                 >
                                     <img
-                                        src="{{ asset('images/catalog/icon-trend.svg') }}"
+                                        src="{{ asset('images/catalog/icon-trend-coral.svg') }}"
                                         alt=""
                                         class="size-3.5 shrink-0"
                                         width="14"
@@ -187,14 +187,14 @@
                     </div>
 
                     <div class="flex flex-col gap-3">
-                        <span class="text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#4f8a80] uppercase">
+                        <span class="text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#d9604f] uppercase">
                             TELUSURI KATEGORI
                         </span>
                         <div class="flex flex-wrap gap-2">
                             @foreach ($categoryChips as $categoryChip)
                                 <a
                                     href="{{ $categoryChip['url'] }}"
-                                    class="inline-flex items-center rounded-full border border-[#dfe8e3] bg-[#eef4f1] px-3.5 py-2 text-[13px] font-medium leading-[1.2] text-[#3d5551] transition hover:border-brand hover:text-ink"
+                                    class="inline-flex items-center rounded-full border border-[#ede3de] bg-[#f6eeea] px-3.5 py-2 text-[13px] font-medium leading-[1.2] text-ink-soft transition hover:border-brand hover:text-ink"
                                 >
                                     {{ $categoryChip['label'] }}
                                 </a>
@@ -203,12 +203,12 @@
                     </div>
                 </div>
 
-                <div class="h-px w-full bg-[#dfe8e3]"></div>
+                <div class="h-px w-full bg-[#ede3de]"></div>
 
-                <div class="flex items-center justify-between bg-[#f7faf7] px-4 py-3 md:px-6">
+                <div class="flex items-center justify-between bg-[#fbf8f6] px-4 py-3 md:px-6">
                     <div class="hidden items-center gap-5 md:flex">
                         <div class="flex items-center gap-1.5">
-                            <span class="rounded-[6px] border border-[#dfe8e3] bg-white px-[7px] py-1 text-[11px] font-medium leading-[1.2] text-ink-soft">
+                            <span class="rounded-[6px] border border-[#ede3de] bg-white px-[7px] py-1 text-[11px] font-medium leading-[1.2] text-ink-soft">
                                 Esc
                             </span>
                             <span class="text-xs leading-[1.2] text-ink-soft">Tutup</span>
@@ -225,7 +225,7 @@
             <div x-show="isTyping">
                 <div class="max-h-[480px] space-y-4 overflow-y-auto p-4 md:max-h-none md:p-4">
                     <div class="flex items-center justify-between md:px-2">
-                        <span class="text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#4f8a80] uppercase">
+                        <span class="text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#d9604f] uppercase">
                             OBAT
                         </span>
                         <span
@@ -244,7 +244,7 @@
                                     : 'border-line shadow-[0px_6px_8px_rgba(21,62,59,0.05)] hover:border-brand/60'"
                                 class="flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-3 transition"
                             >
-                                <div class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#ecf1ee] p-1.5 md:size-20">
+                                <div class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#f6eeea] p-1.5 md:size-20">
                                     <img
                                         :src="product.imageUrl"
                                         :alt="product.name"
@@ -254,7 +254,7 @@
 
                                 <div class="flex min-w-0 flex-1 flex-col gap-1">
                                     <p
-                                        class="truncate text-[9px] font-medium leading-[1.2] tracking-[0.9px] text-[#4f8a80] uppercase"
+                                        class="truncate text-[9px] font-medium leading-[1.2] tracking-[0.9px] text-brand-strong uppercase"
                                         x-text="product.drugClassLabel + '  ·  ' + product.dosageForm"
                                     ></p>
 
@@ -284,7 +284,7 @@
                     </div>
 
                     <div class="space-y-3 md:px-2 md:py-1">
-                        <span class="block text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#4f8a80] uppercase">
+                        <span class="block text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#d9604f] uppercase">
                             KATA KUNCI TERKAIT
                         </span>
 
@@ -293,10 +293,10 @@
                                 <button
                                     type="button"
                                     @click="goToSearch(@js($keyword))"
-                                    class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-chip bg-white py-2 pr-3.5 pl-2.5 text-[13px] font-medium leading-[1.2] text-[#3d5551] transition hover:border-brand hover:text-ink"
+                                    class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-chip bg-white py-2 pr-3.5 pl-2.5 text-[13px] font-medium leading-[1.2] text-ink-soft transition hover:border-brand hover:text-ink"
                                 >
                                     <img
-                                        src="{{ asset('images/catalog/icon-search-chip.svg') }}"
+                                        src="{{ asset('images/catalog/icon-search-chip-coral.svg') }}"
                                         alt=""
                                         class="size-3.5 shrink-0"
                                         width="14"
@@ -310,12 +310,12 @@
                     </div>
                 </div>
 
-                <div class="h-px w-full bg-[#dfe8e3]"></div>
+                <div class="h-px w-full bg-[#ede3de]"></div>
 
-                <div class="flex items-center justify-between bg-[#f7faf7] px-4 py-3 md:px-6">
+                <div class="flex items-center justify-between bg-[#fbf8f6] px-4 py-3 md:px-6">
                     <div class="hidden items-center gap-5 md:flex">
                         <div class="flex items-center gap-1.5">
-                            <span class="rounded-[6px] border border-[#dfe8e3] bg-white px-[7px] py-1 text-[11px] font-medium leading-[1.2] text-ink-soft">
+                            <span class="rounded-[6px] border border-[#ede3de] bg-white px-[7px] py-1 text-[11px] font-medium leading-[1.2] text-ink-soft">
                                 Esc
                             </span>
                             <span class="text-xs leading-[1.2] text-ink-soft">Tutup</span>
@@ -325,7 +325,7 @@
                     <button
                         type="button"
                         @click="goToSearch(query)"
-                        class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-[13px] font-semibold leading-[1.2] text-white shadow-[0px_8px_10px_rgba(29,116,110,0.25)] transition hover:bg-brand-strong md:w-auto md:py-2.5"
+                        class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-[13px] font-semibold leading-[1.2] text-white shadow-[0px_8px_10px_rgba(226,87,76,0.25)] transition hover:bg-brand-strong md:w-auto md:py-2.5"
                     >
                         <span x-text="'Lihat semua hasil untuk \u201C' + query.trim() + '\u201D'"></span>
                         <img

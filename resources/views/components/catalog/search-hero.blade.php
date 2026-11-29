@@ -5,8 +5,39 @@
     'perPage',
 ])
 
-<section class="bg-gradient-to-r from-hero-start to-hero-end">
-    <div class="mx-auto flex max-w-[1440px] flex-col items-start gap-3.5 px-4 py-6 md:gap-4 md:px-20 md:py-8">
+<section class="relative overflow-hidden border-b border-line/60 bg-hero-bg">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+        <img
+            src="{{ asset('images/catalog/hero-bg-pattern.png') }}"
+            alt=""
+            class="absolute inset-0 h-full w-full object-cover opacity-5"
+        >
+        <img
+            src="{{ asset('images/catalog/hero-ellipse-left.svg') }}"
+            alt=""
+            class="absolute -top-[396px] -left-[350px] h-[761px] w-[782px] max-w-none"
+        >
+        <img
+            src="{{ asset('images/catalog/hero-ellipse-right.svg') }}"
+            alt=""
+            class="absolute -top-[159px] left-[884px] h-[825px] w-[848px] max-w-none"
+        >
+    </div>
+
+    <div class="relative z-10 mx-auto flex max-w-[1440px] flex-col items-start gap-3.5 px-4 py-6 md:gap-4 md:px-20 md:py-8">
+        <a href="{{ route('catalog.index') }}" class="inline-flex items-center gap-2.5">
+            <img
+                src="{{ asset('images/catalog/logo-csf.png') }}"
+                alt="Cahaya Sintesa Farma"
+                class="h-[33px] w-10 shrink-0 object-contain sm:h-[39px] sm:w-[48px]"
+                width="48"
+                height="39"
+            >
+            <span class="text-base font-semibold leading-[1.2] text-ink sm:text-2xl">
+                CAHAYA SINTESA FARMA
+            </span>
+        </a>
+
         <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[13px] leading-[1.2]">
             <a href="{{ route('catalog.index') }}" class="text-ink-soft transition hover:text-brand">
                 Katalog Obat
@@ -66,7 +97,7 @@
                 <label class="flex h-[46px] min-w-0 flex-1 items-center gap-3 rounded-xl border border-line-input bg-white px-4 shadow-input focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 md:h-[52px] md:px-[18px]">
                     <span class="sr-only">Cari obat</span>
                     <img
-                        src="{{ asset('images/catalog/icon-search-muted.svg') }}"
+                        src="{{ asset('images/catalog/icon-search-warm.svg') }}"
                         alt=""
                         class="size-[18px] shrink-0"
                         width="18"
@@ -111,10 +142,10 @@
                     <button
                         type="button"
                         @click="applyKeyword(@js($keyword), $el.form, (form) => submitForm(form))"
-                        class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-chip bg-white py-2 pr-3.5 pl-2.5 text-[13px] font-medium leading-[1.2] text-[#3d5551] transition hover:border-brand hover:text-ink"
+                        class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-line-chip bg-white py-2 pr-3.5 pl-2.5 text-[13px] font-medium leading-[1.2] text-ink-soft transition hover:border-brand hover:text-ink"
                     >
                         <img
-                            src="{{ asset('images/catalog/icon-search-chip.svg') }}"
+                            src="{{ asset('images/catalog/icon-search-chip-coral.svg') }}"
                             alt=""
                             class="size-3.5 shrink-0"
                             width="14"

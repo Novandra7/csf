@@ -1,13 +1,13 @@
 <section aria-labelledby="search-help-heading">
-    <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#dfe8e3] bg-[#eef4f1] px-5 py-5 sm:flex-row sm:items-center sm:px-6">
+    <div class="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#ede3de] bg-radial-[at_78%_44%] from-notice-end via-[#e3423c] to-notice-start px-5 py-5 text-white sm:flex-row sm:items-center sm:px-6">
         <div class="space-y-1">
             <h2
                 id="search-help-heading"
-                class="text-[15px] font-semibold leading-[1.3] text-ink"
+                class="text-[15px] font-semibold leading-[1.3] text-white"
             >
                 Tidak menemukan obat yang dicari?
             </h2>
-            <p class="text-[13px] leading-[1.4] text-ink-soft">
+            <p class="text-[13px] leading-[1.4] text-white/95">
                 Coba kata kunci lain atau telusuri berdasarkan kategori kesehatan.
             </p>
         </div>
@@ -18,7 +18,7 @@
         >
             <span>Lihat kategori</span>
             <img
-                src="{{ asset('images/catalog/icon-arrow-right-teal.svg') }}"
+                src="{{ asset('images/catalog/icon-arrow-right-coral-sm.svg') }}"
                 alt=""
                 class="size-4 shrink-0"
                 width="16"

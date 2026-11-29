@@ -1,6 +1,4 @@
 <x-layouts.app title="Hasil Pencarian — Cahaya Sintesa Farma">
-    <x-site.navbar />
-
     <div
         x-data="catalogSearchPage()"
         @click="handleLinkClick($event)"

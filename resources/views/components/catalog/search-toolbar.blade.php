@@ -16,10 +16,10 @@
         <button
             type="button"
             @click="mobileFilterOpen = true"
-            class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e1e9e6] bg-white px-3 py-2 text-xs font-medium text-[#14302d] transition hover:border-brand"
+            class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line-input bg-white px-3 py-2 text-xs font-medium text-ink transition hover:border-brand"
         >
             <img
-                src="{{ asset('images/catalog/icon-filter.svg') }}"
+                src="{{ asset('images/catalog/icon-filter-warm.svg') }}"
                 alt=""
                 class="size-4 shrink-0"
                 width="16"
@@ -28,7 +28,7 @@
             >
             <span>Filter</span>
             @if ($activeCount > 0)
-                <span class="flex size-[18px] items-center justify-center rounded-full bg-[#1f6f6b] text-[10px] font-semibold leading-none text-white">
+                <span class="flex size-[18px] items-center justify-center rounded-full bg-brand text-[10px] font-semibold leading-none text-white">
                     {{ $activeCount }}
                 </span>
             @endif
@@ -39,11 +39,11 @@
                 id="mobile-sort-dropdown-button"
                 data-dropdown-toggle="mobile-sort-dropdown"
                 type="button"
-                class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#e1e9e6] bg-white px-3 py-2 text-xs font-medium text-[#14302d] transition hover:border-brand"
+                class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line-input bg-white px-3 py-2 text-xs font-medium text-ink transition hover:border-brand"
             >
                 <span>{{ $currentSortLabel }}</span>
                 <img
-                    src="{{ asset('images/catalog/icon-chevron-down.svg') }}"
+                    src="{{ asset('images/catalog/icon-chevron-down-warm.svg') }}"
                     alt=""
                     class="size-3.5 shrink-0"
                     width="14"
@@ -63,8 +63,8 @@
                                 href="{{ request()->fullUrlWithQuery(['sort' => $sortKey, 'page' => 1]) }}"
                                 data-search-nav
                                 @class([
-                                    'block px-3.5 py-2 transition hover:bg-tile-green',
-                                    'bg-tile-green font-semibold text-brand-strong' => $filter->sort === $sortKey,
+                                    'block px-3.5 py-2 transition hover:bg-tile-coral',
+                                    'bg-tile-coral font-semibold text-brand-strong' => $filter->sort === $sortKey,
                                 ])
                             >
                                 {{ $sortLabel }}
@@ -88,11 +88,11 @@
                     <a
                         href="{{ $chip['remove_url'] }}"
                         data-search-nav
-                        class="inline-flex items-center gap-2 rounded-full border border-[#dfe8e3] bg-[#eef4f1] py-1.5 pr-2.5 pl-3.5 text-[13px] font-medium leading-[1.2] text-[#3d5551] transition hover:border-brand hover:text-ink"
+                        class="inline-flex items-center gap-2 rounded-full border border-[#ede3de] bg-[#f6eeea] py-1.5 pr-2.5 pl-3.5 text-[13px] font-medium leading-[1.2] text-ink-soft transition hover:border-brand hover:text-ink"
                     >
                         <span>{{ $chip['label'] }}</span>
                         <img
-                            src="{{ asset('images/catalog/icon-x.svg') }}"
+                            src="{{ asset('images/catalog/icon-x-warm.svg') }}"
                             alt="Hapus filter {{ $chip['label'] }}"
                             class="size-3 shrink-0"
                             width="12"
@@ -125,7 +125,7 @@
                 >
                     <span>{{ $currentSortLabel }}</span>
                     <img
-                        src="{{ asset('images/catalog/icon-chevron-down.svg') }}"
+                        src="{{ asset('images/catalog/icon-chevron-down-warm.svg') }}"
                         alt=""
                         class="size-3.5 shrink-0"
                         width="14"
@@ -145,8 +145,8 @@
                                     href="{{ request()->fullUrlWithQuery(['sort' => $sortKey, 'page' => 1]) }}"
                                     data-search-nav
                                     @class([
-                                        'block px-4 py-2 transition hover:bg-tile-green',
-                                        'bg-tile-green font-semibold text-brand-strong' => $filter->sort === $sortKey,
+                                        'block px-4 py-2 transition hover:bg-tile-coral',
+                                        'bg-tile-coral font-semibold text-brand-strong' => $filter->sort === $sortKey,
                                     ])
                                 >
                                     {{ $sortLabel }}

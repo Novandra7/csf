@@ -39,8 +39,8 @@
                                     href="{{ request()->fullUrlWithQuery(['per_page' => $option, 'page' => 1]) }}"
                                     data-search-nav
                                     @class([
-                                        'block px-4 py-2 transition hover:bg-tile-green',
-                                        'bg-tile-green font-semibold text-brand-strong' => $option === $perPage,
+                                        'block px-4 py-2 transition hover:bg-tile-coral',
+                                        'bg-tile-coral font-semibold text-brand-strong' => $option === $perPage,
                                     ])
                                 >
                                     {{ $option }} Produk
@@ -68,7 +68,7 @@
                     href="{{ $paginator->previousPageUrl() }}"
                     data-search-nav
                     aria-label="Halaman sebelumnya"
-                    class="flex size-[34px] items-center justify-center rounded-[7px] bg-surface-pager text-ink-pagination transition hover:bg-tile-green"
+                    class="flex size-[34px] items-center justify-center rounded-[7px] bg-surface-pager text-ink-pagination transition hover:bg-tile-coral"
                 >
                     <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12.5 5 7.5 10l5 5" />
@@ -89,7 +89,7 @@
                         <a
                             href="{{ $url }}"
                             data-search-nav
-                            class="flex size-[34px] items-center justify-center rounded-[7px] bg-surface-pager text-sm text-ink-pagination transition hover:bg-tile-green"
+                            class="flex size-[34px] items-center justify-center rounded-[7px] bg-surface-pager text-sm text-ink-pagination transition hover:bg-tile-coral"
                         >
                             {{ $pageNumber }}
                         </a>
@@ -102,7 +102,7 @@
                     href="{{ $paginator->nextPageUrl() }}"
                     data-search-nav
                     aria-label="Halaman berikutnya"
-                    class="flex size-[34px] items-center justify-center rounded-[7px] bg-surface-pager text-ink-pagination transition hover:bg-tile-green"
+                    class="flex size-[34px] items-center justify-center rounded-[7px] bg-surface-pager text-ink-pagination transition hover:bg-tile-coral"
                 >
                     <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m7.5 5 5 5-5 5" />
