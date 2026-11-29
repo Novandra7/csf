@@ -4,11 +4,11 @@
             <img
                 src="{{ asset('images/catalog/logo-csf.png') }}"
                 alt="PT. Cahaya Sintesa Farma"
-                class="h-[50px] w-[62px] shrink-0 object-contain"
+                class="h-10 w-[50px] shrink-0 object-contain sm:h-[50px] sm:w-[62px]"
                 width="62"
                 height="50"
             >
-            <span class="text-[17px] font-semibold leading-[1.25] text-ink">
+            <span class="text-sm font-semibold leading-[1.25] text-ink sm:text-[17px]">
                 PT. Cahaya Sintesa Farma
             </span>
         </a>

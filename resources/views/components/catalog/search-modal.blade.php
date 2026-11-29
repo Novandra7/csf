@@ -237,7 +237,7 @@
                     <div x-show="displayedProducts.length > 0" class="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-3">
                         <template x-for="(product, index) in displayedProducts" :key="product.slug">
                             <div
-                                @click="goToSearch(product.name)"
+                                @click="goToProduct(product)"
                                 @mouseenter="selectedIndex = index"
                                 :class="selectedIndex === index
                                     ? 'border-brand shadow-[0px_6px_8px_rgba(21,62,59,0.1)]'

@@ -226,6 +226,25 @@ export default function searchModal({
             window.location.assign(url.toString());
         },
 
+        goToProduct(product) {
+            if (!product) {
+                return;
+            }
+
+            if (product.name) {
+                recentSearchStorage.add(product.name);
+            }
+
+            if (product.url) {
+                this.close();
+                window.location.assign(product.url);
+
+                return;
+            }
+
+            this.goToSearch(product.name);
+        },
+
         submitModal() {
             if (!this.isTyping) {
                 return;
@@ -233,7 +252,7 @@ export default function searchModal({
 
             const activeProduct = this.displayedProducts[this.selectedIndex];
             if (activeProduct && this.selectedIndex > 0) {
-                this.goToSearch(activeProduct.name);
+                this.goToProduct(activeProduct);
 
                 return;
             }

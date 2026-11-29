@@ -1,3 +1,7 @@
+@props([
+    'showPopularSearches' => true,
+])
+
 @php
     $popularSearches = ['Paracetamol', 'Vitamin C', 'Obat Maag'];
 @endphp
@@ -26,11 +30,11 @@
             <img
                 src="{{ asset('images/catalog/logo-csf.png') }}"
                 alt="Cahaya Sintesa Farma"
-                class="h-8 w-10 shrink-0 object-contain sm:h-[39px] sm:w-[48px]"
+                class="h-[33px] w-10 shrink-0 object-contain sm:h-[39px] sm:w-[48px]"
                 width="48"
                 height="39"
             >
-            <span class="text-lg font-semibold leading-[1.2] text-ink sm:text-2xl">
+            <span class="text-base font-semibold leading-[1.2] text-ink sm:text-2xl">
                 CAHAYA SINTESA FARMA
             </span>
         </a>
@@ -41,13 +45,13 @@
             x-data="searchForm(@js(request('q', '')))"
             class="flex w-full max-w-[704px] flex-col items-center gap-4"
         >
-            <div class="flex w-full items-center gap-3">
-                <label class="flex h-[52px] min-w-0 flex-1 items-center gap-3 rounded-xl border border-line-input bg-white px-[18px] shadow-input focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20">
+            <div class="flex w-full items-center gap-2.5 sm:gap-3">
+                <label class="flex h-[45px] min-w-0 flex-1 items-center gap-2.5 rounded-[10px] border border-line-input bg-white px-4 shadow-input focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 sm:h-[52px] sm:gap-3 sm:rounded-xl sm:px-[18px]">
                     <span class="sr-only">Cari obat</span>
                     <img
                         src="{{ asset('images/catalog/icon-search-warm.svg') }}"
                         alt=""
-                        class="size-[18px] shrink-0"
+                        class="size-4 shrink-0 sm:size-[18px]"
                         width="18"
                         height="18"
                         aria-hidden="true"
@@ -60,19 +64,19 @@
                         @focus="$el.blur(); openModal()"
                         placeholder="Cari nama obat, kandungan, atau kegunaan...."
                         autocomplete="off"
-                        class="w-full cursor-pointer border-0 bg-transparent p-0 text-sm leading-[1.2] text-ink placeholder:text-placeholder focus:outline-none focus:ring-0"
+                        class="w-full cursor-pointer border-0 bg-transparent p-0 text-xs leading-[1.2] text-ink placeholder:text-placeholder focus:outline-none focus:ring-0 sm:text-sm"
                     >
                 </label>
 
                 <button
                     type="submit"
                     aria-label="Cari"
-                    class="flex size-[52px] shrink-0 cursor-pointer items-center justify-center rounded-xl bg-brand transition hover:bg-brand-strong focus:outline-none focus:ring-2 focus:ring-brand/40"
+                    class="flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-brand transition hover:bg-brand-strong focus:outline-none focus:ring-2 focus:ring-brand/40 sm:size-[52px] sm:rounded-xl"
                 >
                     <img
                         src="{{ asset('images/catalog/icon-search-white.svg') }}"
                         alt=""
-                        class="size-5"
+                        class="size-[17px] sm:size-5"
                         width="20"
                         height="20"
                         aria-hidden="true"
@@ -80,21 +84,23 @@
                 </button>
             </div>
 
-            <div class="flex flex-wrap items-center justify-center gap-2">
-                <span class="text-[13px] leading-[1.2] text-ink-soft">
-                    Pencarian populer:
-                </span>
+            @if ($showPopularSearches)
+                <div class="flex flex-wrap items-center justify-center gap-2">
+                    <span class="text-[13px] leading-[1.2] text-ink-soft">
+                        Pencarian populer:
+                    </span>
 
-                @foreach ($popularSearches as $keyword)
-                    <button
-                        type="button"
-                        @click="applyKeyword(@js($keyword), $el.form)"
-                        class="cursor-pointer rounded-full border border-line-chip bg-white/75 px-3 py-1.5 text-xs font-medium leading-[1.2] text-ink transition hover:border-brand hover:bg-white"
-                    >
-                        {{ $keyword }}
-                    </button>
-                @endforeach
-            </div>
+                    @foreach ($popularSearches as $keyword)
+                        <button
+                            type="button"
+                            @click="applyKeyword(@js($keyword), $el.form)"
+                            class="cursor-pointer rounded-full border border-line-chip bg-white/75 px-3 py-1.5 text-xs font-medium leading-[1.2] text-ink transition hover:border-brand hover:bg-white"
+                        >
+                            {{ $keyword }}
+                        </button>
+                    @endforeach
+                </div>
+            @endif
         </form>
     </div>
 </header>
