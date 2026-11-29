@@ -18,6 +18,7 @@ final readonly class ProductData
         public string $categorySlug = 'demam-nyeri',
         public ?string $imageBgClass = null,
         public string $manufacturer = 'SANBE',
+        public ?string $description = null,
     ) {}
 
     public function isInStock(): bool
@@ -54,5 +55,20 @@ final readonly class ProductData
             'low' => '< 25 produk',
             default => '0 produk',
         };
+    }
+
+    public function descriptionText(): string
+    {
+        if ($this->description !== null && trim($this->description) !== '') {
+            return $this->description;
+        }
+
+        return sprintf(
+            '%s merupakan produk farmasi dengan kandungan %s yang digunakan sesuai indikasi dan petunjuk pemakaian. Dikemas dalam bentuk %s yang praktis, produk ini tersedia dalam satuan %s dengan stok yang dapat disesuaikan berdasarkan ketersediaan produk.',
+            $this->name,
+            $this->composition,
+            mb_strtolower($this->dosageForm),
+            mb_strtolower($this->unit),
+        );
     }
 }

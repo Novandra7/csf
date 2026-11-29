@@ -133,6 +133,16 @@ final class PlaceholderProductRepository implements ProductRepository
     }
 
     /**
+     * {@inheritDoc}
+     */
+    public function findBySlug(string $slug): ?ProductData
+    {
+        return $this->all()->first(
+            fn (ProductData $product): bool => $product->slug === $slug,
+        );
+    }
+
+    /**
      * @return Collection<int, ProductData>
      */
     private function all(): Collection

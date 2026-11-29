@@ -38,6 +38,7 @@ class CatalogSuggestionController extends Controller
                 'dosageForm' => mb_strtoupper($product->dosageForm),
                 'unit' => $product->unit,
                 'imageUrl' => $product->imageUrl,
+                'url' => route('catalog.show', $product->slug),
             ])
             ->all();
 

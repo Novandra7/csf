@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('drug_class')->index();
             $table->string('dosage_form');
             $table->string('unit');
+            $table->text('description')->nullable();
             $table->unsignedInteger('stock')->default(0);
             $table->string('image_path')->nullable();
             $table->timestamps();

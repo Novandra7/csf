@@ -28,4 +28,9 @@ interface ProductRepository
      * @return array{categories: array<string, int>, drug_classes: array<string, int>}
      */
     public function facetCounts(CatalogSearchFilter $filter): array;
+
+    /**
+     * Find a single catalog product by its unique slug.
+     */
+    public function findBySlug(string $slug): ?ProductData;
 }
