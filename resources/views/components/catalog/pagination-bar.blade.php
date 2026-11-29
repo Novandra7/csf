@@ -30,7 +30,7 @@
 
                 <div
                     id="per-page-dropdown"
-                    class="z-20 hidden w-36 rounded-xl border border-line bg-white py-1 shadow-card"
+                    class="z-30 hidden w-36 rounded-xl border border-line bg-white py-1 shadow-card"
                 >
                     <ul class="text-sm text-ink-pagination" aria-labelledby="per-page-dropdown-button">
                         @foreach ($perPageOptions as $option)

@@ -54,7 +54,7 @@
 
             <div
                 id="mobile-sort-dropdown"
-                class="z-20 hidden w-44 rounded-xl border border-line bg-white py-1 shadow-card"
+                class="z-30 hidden w-44 rounded-xl border border-line bg-white py-1 shadow-card"
             >
                 <ul class="text-xs text-ink" aria-labelledby="mobile-sort-dropdown-button">
                     @foreach ($sortOptions as $sortKey => $sortLabel)
@@ -136,7 +136,7 @@
 
                 <div
                     id="desktop-sort-dropdown"
-                    class="z-20 hidden w-48 rounded-xl border border-line bg-white py-1 shadow-card"
+                    class="z-30 hidden w-48 rounded-xl border border-line bg-white py-1 shadow-card"
                 >
                     <ul class="text-[13px] text-ink" aria-labelledby="desktop-sort-dropdown-button">
                         @foreach ($sortOptions as $sortKey => $sortLabel)

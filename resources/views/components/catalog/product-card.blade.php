@@ -4,7 +4,7 @@
 
 <a
     href="{{ route('catalog.show', $product->slug) }}"
-    class="group relative z-20 flex min-w-0 flex-col gap-3.5 overflow-hidden rounded-3xl border border-line bg-white p-3.5 shadow-product transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:gap-5 sm:p-[21px] after:pointer-events-none after:absolute after:inset-0 after:-z-20 after:h-full after:w-full after:rounded-3xl after:-translate-y-full after:bg-brand after:transition-all after:duration-700 hover:after:translate-y-0"
+    class="group relative isolate flex h-full min-w-0 flex-col gap-3.5 overflow-hidden rounded-3xl border border-line bg-white p-3.5 shadow-product transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 sm:gap-5 sm:p-[21px] after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:h-full after:w-full after:rounded-3xl after:-translate-y-[102%] after:bg-brand after:transition-all after:duration-700 hover:after:translate-y-0"
 >
     <div class="{{ $product->imageBgClass ?? 'bg-white' }} flex h-[136px] w-full items-center justify-center overflow-hidden rounded-2xl p-2 sm:h-[216px]">
         <img
