@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="782" height="761" viewBox="0 0 782 761" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Ellipse 2" cx="391" cy="380.5" rx="391" ry="380.5" fill="url(#paint0_radial_0_4)" fill-opacity="0.15"/>
+<defs>
+<radialGradient id="paint0_radial_0_4" cx="0" cy="0" r="1" gradientTransform="matrix(54.5386 220.908 -226.941 55.6944 391 380.5)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#E5030D"/>
+<stop offset="0.5" stop-color="#E5030D" stop-opacity="0.5"/>
+<stop offset="1" stop-color="#E5030D" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>
