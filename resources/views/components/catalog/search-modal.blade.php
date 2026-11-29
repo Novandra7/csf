@@ -226,7 +226,7 @@
                 <div class="max-h-[480px] space-y-4 overflow-y-auto p-4 md:max-h-none md:p-4">
                     <div class="flex items-center justify-between md:px-2">
                         <span class="text-[10px] font-medium leading-[1.2] tracking-[1.4px] text-[#d9604f] uppercase">
-                            OBAT
+                            PRODUK
                         </span>
                         <span
                             class="text-xs leading-[1.2] text-placeholder"
@@ -241,8 +241,8 @@
                                 @mouseenter="selectedIndex = index"
                                 :class="selectedIndex === index
                                     ? 'border-brand shadow-[0px_6px_8px_rgba(21,62,59,0.1)]'
-                                    : 'border-line shadow-[0px_6px_8px_rgba(21,62,59,0.05)] hover:border-brand/60'"
-                                class="flex cursor-pointer items-center gap-3.5 rounded-2xl border bg-white p-3 transition"
+                                    : 'border-line shadow-[0px_6px_8px_rgba(21,62,59,0.05)]'"
+                                class="group relative isolate flex cursor-pointer items-center gap-3.5 overflow-hidden rounded-2xl border bg-white p-3 transition-all duration-300 after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:h-full after:w-full after:rounded-2xl after:-translate-y-[102%] after:bg-brand after:transition-all after:duration-700 hover:after:translate-y-0"
                             >
                                 <div class="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#f6eeea] p-1.5 md:size-20">
                                     <img
@@ -252,20 +252,52 @@
                                     >
                                 </div>
 
-                                <div class="flex min-w-0 flex-1 flex-col gap-1">
-                                    <p
-                                        class="truncate text-[9px] font-medium leading-[1.2] tracking-[0.9px] text-brand-strong uppercase"
-                                        x-text="product.drugClassLabel + '  ·  ' + product.dosageForm"
-                                    ></p>
+                                <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+                                    <div class="flex items-center gap-1.5">
+                                        <span
+                                            class="truncate text-[10px] font-medium leading-[1.2] tracking-[0.88px] text-brand-strong uppercase transition-colors delay-150 duration-300 group-hover:text-white md:text-[11px]"
+                                            x-text="product.manufacturer"
+                                        ></span>
+                                        <img
+                                            src="{{ asset('images/catalog/dot-warm.svg') }}"
+                                            alt=""
+                                            class="size-1 shrink-0 transition delay-150 duration-300 group-hover:brightness-0 group-hover:invert"
+                                            width="4"
+                                            height="4"
+                                            aria-hidden="true"
+                                        >
+                                        <span
+                                            class="truncate text-[10px] leading-[1.2] tracking-[0.88px] text-ink-muted uppercase transition-colors delay-150 duration-300 group-hover:text-white/85 md:text-[11px]"
+                                            x-text="product.unit"
+                                        ></span>
+                                    </div>
 
-                                    <p class="truncate text-[15px] font-semibold leading-[1.2] text-ink">
-                                        <span x-text="highlightParts(product.name).before"></span><span class="text-brand" x-text="highlightParts(product.name).match"></span><span x-text="highlightParts(product.name).after"></span>
+                                    <p class="truncate text-[15px] font-semibold leading-[1.2] text-ink transition-colors delay-150 duration-300 group-hover:text-white md:text-base">
+                                        <span x-text="highlightParts(product.name).before"></span><span class="text-brand transition-colors delay-150 duration-300 group-hover:text-white" x-text="highlightParts(product.name).match"></span><span x-text="highlightParts(product.name).after"></span>
                                     </p>
 
-                                    <p
-                                        class="truncate text-xs leading-[1.2] text-ink-soft"
-                                        x-text="product.shortComposition"
-                                    ></p>
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                                        <span
+                                            :class="product.stockLevel === 'safe'
+                                                ? 'bg-[#e3f4ea] text-[#157a45]'
+                                                : (product.stockLevel === 'low' ? 'bg-[#fff1dc] text-[#b96a00]' : 'bg-[#fde8e6] text-[#c0392b]')"
+                                            class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold leading-[1.2]"
+                                        >
+                                            <span
+                                                :class="product.stockLevel === 'safe'
+                                                    ? 'bg-[#157a45]'
+                                                    : (product.stockLevel === 'low' ? 'bg-[#b96a00]' : 'bg-[#c0392b]')"
+                                                class="size-[7px] shrink-0 rounded-full"
+                                                aria-hidden="true"
+                                            ></span>
+                                            <span x-text="product.stockBadgeLabel"></span>
+                                        </span>
+
+                                        <span
+                                            class="text-[10px] font-medium leading-[1.2] text-ink-soft transition-colors delay-150 duration-300 group-hover:text-white/90"
+                                            x-text="product.stockCountLabel"
+                                        ></span>
+                                    </div>
                                 </div>
                             </div>
                         </template>

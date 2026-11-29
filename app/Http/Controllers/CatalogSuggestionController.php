@@ -37,6 +37,10 @@ class CatalogSuggestionController extends Controller
                 'drugClassLabel' => mb_strtoupper($product->drugClass->label()),
                 'dosageForm' => mb_strtoupper($product->dosageForm),
                 'unit' => $product->unit,
+                'manufacturer' => $product->manufacturer,
+                'stockLevel' => $product->stockLevel(),
+                'stockBadgeLabel' => $product->stockBadgeLabel(),
+                'stockCountLabel' => $product->stockCountLabel(),
                 'imageUrl' => $product->imageUrl,
                 'url' => route('catalog.show', $product->slug),
             ])
