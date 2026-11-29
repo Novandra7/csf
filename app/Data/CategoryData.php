@@ -9,5 +9,7 @@ final readonly class CategoryData
         public string $slug,
         public string $iconPath,
         public ?string $tileClass,
+        public ?string $arrowIconPath = null,
+        public string $iconSizeClass = 'size-[35px]',
     ) {}
 }

@@ -48,6 +48,7 @@ final class PlaceholderProductRepository implements ProductRepository
                     $product->composition,
                     $product->dosageForm,
                     $product->drugClass->label(),
+                    $product->manufacturer,
                 ]));
 
                 if (! str_contains($haystack, $needle)) {
@@ -104,6 +105,7 @@ final class PlaceholderProductRepository implements ProductRepository
         $categories = [
             'demam-nyeri' => 0,
             'pencernaan' => 0,
+            'obat-herbal' => 0,
             'alergi' => 0,
             'vitamin' => 0,
         ];
@@ -135,7 +137,7 @@ final class PlaceholderProductRepository implements ProductRepository
      */
     private function all(): Collection
     {
-        $placeholderImage = asset('images/placeholders/product-paracetamol.png');
+        $placeholderImage = asset('images/placeholders/product-akilen.png');
 
         return collect([
             new ProductData(
@@ -144,10 +146,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 500 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Tablet',
-                unit: 'strip',
-                stock: 42,
+                unit: 'BOX',
+                stock: 64,
                 imageUrl: $placeholderImage,
                 categorySlug: 'demam-nyeri',
+                manufacturer: 'SANBE',
             ),
             new ProductData(
                 name: 'Paracetamol Sirup',
@@ -155,11 +158,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 120 mg/5 ml',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Sirup',
-                unit: 'botol',
-                stock: 18,
+                unit: 'C BOTOL',
+                stock: 58,
                 imageUrl: $placeholderImage,
                 categorySlug: 'demam-nyeri',
-                imageBgClass: 'bg-[#7cc4be]',
+                manufacturer: 'SANBE',
             ),
             new ProductData(
                 name: 'Paracetamol',
@@ -167,10 +170,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 650 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Tablet',
-                unit: 'strip',
-                stock: 27,
+                unit: 'BOX',
+                stock: 18,
                 imageUrl: $placeholderImage,
                 categorySlug: 'demam-nyeri',
+                manufacturer: 'IFARS',
             ),
             new ProductData(
                 name: 'Paracetamol Drops',
@@ -178,10 +182,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 100 mg/ml',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Drops',
-                unit: 'botol',
-                stock: 9,
+                unit: 'C BOTOL',
+                stock: 0,
                 imageUrl: $placeholderImage,
                 categorySlug: 'demam-nyeri',
+                manufacturer: 'SANBE',
             ),
             new ProductData(
                 name: 'Paracetamol Anak',
@@ -189,10 +194,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 160 mg/5 ml',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Sirup',
-                unit: 'botol',
-                stock: 35,
+                unit: 'BOTOL',
+                stock: 72,
                 imageUrl: $placeholderImage,
                 categorySlug: 'demam-nyeri',
+                manufacturer: 'ERELA',
             ),
             new ProductData(
                 name: 'Paracetamol Kaplet',
@@ -200,10 +206,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Paracetamol 500 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Kaplet',
-                unit: 'strip',
-                stock: 12,
+                unit: 'BOX',
+                stock: 0,
                 imageUrl: $placeholderImage,
                 categorySlug: 'demam-nyeri',
+                manufacturer: 'NOVAPHARIN',
             ),
             new ProductData(
                 name: 'Ibuprofen',
@@ -211,10 +218,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Ibuprofen 400 mg',
                 drugClass: DrugClass::ObatBebasTerbatas,
                 dosageForm: 'Tablet',
-                unit: 'strip',
-                stock: 36,
+                unit: 'BOX',
+                stock: 16,
                 imageUrl: $placeholderImage,
                 categorySlug: 'demam-nyeri',
+                manufacturer: 'HEXPHARM',
             ),
             new ProductData(
                 name: 'OBH Combi',
@@ -222,10 +230,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Succus Liquiritiae 167 mg, Paracetamol 150 mg',
                 drugClass: DrugClass::ObatBebasTerbatas,
                 dosageForm: 'Sirup',
-                unit: 'botol',
-                stock: 31,
+                unit: 'C BOTOL',
+                stock: 61,
                 imageUrl: $placeholderImage,
                 categorySlug: 'demam-nyeri',
+                manufacturer: 'COMBIPHAR',
             ),
             new ProductData(
                 name: 'Promag',
@@ -233,10 +242,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Hydrotalcite 200 mg, Mg(OH)2 150 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Tablet',
-                unit: 'strip',
+                unit: 'BOX',
                 stock: 58,
                 imageUrl: $placeholderImage,
                 categorySlug: 'pencernaan',
+                manufacturer: 'KALBE',
             ),
             new ProductData(
                 name: 'Antasida Doen',
@@ -244,10 +254,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Al(OH)3 200 mg, Mg(OH)2 200 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Tablet',
-                unit: 'strip',
+                unit: 'BOX',
                 stock: 64,
                 imageUrl: $placeholderImage,
                 categorySlug: 'pencernaan',
+                manufacturer: 'ERELA',
             ),
             new ProductData(
                 name: 'CTM 4 mg',
@@ -255,10 +266,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Chlorpheniramine Maleate 4 mg',
                 drugClass: DrugClass::ObatBebas,
                 dosageForm: 'Tablet',
-                unit: 'strip',
+                unit: 'BOX',
                 stock: 48,
                 imageUrl: $placeholderImage,
                 categorySlug: 'alergi',
+                manufacturer: 'YARINDO',
             ),
             new ProductData(
                 name: 'Vitamin C 500 mg',
@@ -266,10 +278,11 @@ final class PlaceholderProductRepository implements ProductRepository
                 composition: 'Ascorbic Acid 500 mg',
                 drugClass: DrugClass::Suplemen,
                 dosageForm: 'Tablet',
-                unit: 'strip',
+                unit: 'BOX',
                 stock: 75,
                 imageUrl: $placeholderImage,
                 categorySlug: 'vitamin',
+                manufacturer: 'SANBE',
             ),
         ]);
     }

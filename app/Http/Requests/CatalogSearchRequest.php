@@ -31,6 +31,7 @@ class CatalogSearchRequest extends FormRequest
     public const array CATEGORY_OPTIONS = [
         'demam-nyeri' => 'Demam & Nyeri',
         'pencernaan' => 'Pencernaan',
+        'obat-herbal' => 'Obat Herbal',
         'alergi' => 'Alergi',
         'vitamin' => 'Vitamin',
     ];
