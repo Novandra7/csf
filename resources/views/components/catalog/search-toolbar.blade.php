@@ -10,7 +10,7 @@
     $activeCount = $filter->activeFilterCount();
 @endphp
 
-<div class="space-y-3">
+<div class="relative z-30 space-y-3">
     {{-- Mobile toolbar: Filter drawer trigger + Sort dropdown --}}
     <div class="flex items-center justify-between gap-3 lg:hidden">
         <button
@@ -38,6 +38,7 @@
             <button
                 id="mobile-sort-dropdown-button"
                 data-dropdown-toggle="mobile-sort-dropdown"
+                data-dropdown-placement="bottom-end"
                 type="button"
                 class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-line-input bg-white px-3 py-2 text-xs font-medium text-ink transition hover:border-brand"
             >
@@ -111,7 +112,7 @@
             @endif
         </div>
 
-        <div class="hidden items-center gap-2.5 lg:flex">
+        <div class="ml-auto hidden items-center gap-2.5 lg:flex">
             <span class="text-[13px] leading-[1.2] text-ink-soft">
                 Urutkan:
             </span>
@@ -120,6 +121,7 @@
                 <button
                     id="desktop-sort-dropdown-button"
                     data-dropdown-toggle="desktop-sort-dropdown"
+                    data-dropdown-placement="bottom-end"
                     type="button"
                     class="inline-flex cursor-pointer items-center gap-2.5 rounded-[10px] border border-line-input bg-white py-2 pr-3 pl-3.5 text-[13px] font-medium leading-[1.2] text-ink transition hover:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
                 >

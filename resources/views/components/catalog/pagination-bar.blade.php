@@ -2,12 +2,13 @@
     'paginator',
     'perPageOptions',
     'perPage',
+    'itemLabel' => 'produk',
 ])
 
 <div class="border-t border-line-divider pt-6">
     <div class="flex flex-col items-center gap-4 lg:flex-row lg:justify-between">
         <p class="text-sm leading-[1.2] text-ink-pagination sm:text-base">
-            Menampilkan {{ $paginator->firstItem() ?? 0 }}-{{ $paginator->lastItem() ?? 0 }} dari {{ $paginator->total() }} produk
+            Menampilkan {{ $paginator->firstItem() ?? 0 }}-{{ $paginator->lastItem() ?? 0 }} dari {{ $paginator->total() }} {{ $itemLabel }}
         </p>
 
         <div class="flex items-center gap-3.5">

@@ -2,7 +2,6 @@
     <x-catalog.hero-search />
 
     <main class="mx-auto max-w-[1440px] space-y-10 px-4 py-6 md:px-14 md:py-10">
-        {{-- shortcut: halaman daftar pabrik obat belum dibuat --}}
         <section aria-label="Menu katalog" class="grid gap-4 md:grid-cols-2 md:gap-6">
             <x-catalog.menu-card
                 title="Semua Katalog"
@@ -16,7 +15,7 @@
             <x-catalog.menu-card
                 title="Berdasarkan Pabrik Obat"
                 description="Telusuri obat berdasarkan produsen atau pabrik pembuatnya."
-                href="#"
+                :href="route('catalog.manufacturers')"
                 tone="blue"
                 :icon="asset('images/catalog/menu-factory-pharmacy.png')"
                 :arrow-icon="asset('images/catalog/icon-arrow-right-blue.svg')"
