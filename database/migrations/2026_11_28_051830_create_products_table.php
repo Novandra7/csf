@@ -13,16 +13,15 @@ return new class extends Migration
     {
         Schema::create('products', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('category_id')->constrained()->restrictOnDelete();
+            $table->foreignId('category_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('manufacturer_id')->constrained()->restrictOnDelete();
-            $table->string('name');
+            $table->string('code')->nullable()->unique();
+            $table->string('name')->index();
             $table->string('slug')->unique();
-            $table->string('composition');
-            $table->string('drug_class')->index();
-            $table->string('dosage_form');
-            $table->string('unit');
+            $table->string('unit')->index();
+            $table->unsignedInteger('stock')->default(0)->index();
+            $table->boolean('is_non_dot')->default(false)->index();
             $table->text('description')->nullable();
-            $table->unsignedInteger('stock')->default(0);
             $table->string('image_path')->nullable();
             $table->timestamps();
         });

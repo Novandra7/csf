@@ -13,8 +13,9 @@ return new class extends Migration
     {
         Schema::create('manufacturers', function (Blueprint $table): void {
             $table->id();
-            $table->string('name');
+            $table->string('name')->unique();
             $table->string('slug')->unique();
+            $table->string('initials', 10)->nullable();
             $table->timestamps();
         });
     }
