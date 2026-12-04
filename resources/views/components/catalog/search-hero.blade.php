@@ -72,14 +72,6 @@
                     <input type="hidden" name="categories[]" value="{{ $categorySlug }}">
                 @endforeach
 
-                @foreach ($filter->drugClasses as $drugClassValue)
-                    <input type="hidden" name="drug_classes[]" value="{{ $drugClassValue }}">
-                @endforeach
-
-                @foreach ($filter->dosageForms as $dosageForm)
-                    <input type="hidden" name="dosage_forms[]" value="{{ $dosageForm }}">
-                @endforeach
-
                 @if ($filter->inStockOnly)
                     <input type="hidden" name="in_stock" value="1">
                 @endif

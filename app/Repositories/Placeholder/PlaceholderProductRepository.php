@@ -5,7 +5,6 @@ namespace App\Repositories\Placeholder;
 use App\Contracts\ProductRepository;
 use App\Data\CatalogSearchFilter;
 use App\Data\ProductData;
-use App\Enums\DrugClass;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
@@ -46,8 +45,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 $haystack = mb_strtolower(implode(' ', [
                     $product->name,
                     $product->composition,
-                    $product->dosageForm,
-                    $product->drugClass->label(),
                     $product->manufacturer,
                 ]));
 
@@ -58,17 +55,6 @@ final class PlaceholderProductRepository implements ProductRepository
 
             if ($filter->categories !== [] && ! in_array($product->categorySlug, $filter->categories, true)) {
                 return false;
-            }
-
-            if ($filter->drugClasses !== [] && ! in_array($product->drugClass->value, $filter->drugClasses, true)) {
-                return false;
-            }
-
-            if ($filter->dosageForms !== []) {
-                $allowedForms = array_map('mb_strtolower', $filter->dosageForms);
-                if (! in_array(mb_strtolower($product->dosageForm), $allowedForms, true)) {
-                    return false;
-                }
             }
 
             if ($filter->inStockOnly && ! $product->isInStock()) {
@@ -110,25 +96,14 @@ final class PlaceholderProductRepository implements ProductRepository
             'vitamin' => 0,
         ];
 
-        $drugClasses = [
-            DrugClass::ObatBebas->value => 0,
-            DrugClass::ObatBebasTerbatas->value => 0,
-            DrugClass::Suplemen->value => 0,
-        ];
-
         foreach ($all as $product) {
             if (array_key_exists($product->categorySlug, $categories)) {
                 $categories[$product->categorySlug]++;
-            }
-
-            if (array_key_exists($product->drugClass->value, $drugClasses)) {
-                $drugClasses[$product->drugClass->value]++;
             }
         }
 
         return [
             'categories' => $categories,
-            'drug_classes' => $drugClasses,
         ];
     }
 
@@ -154,8 +129,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'Paracetamol',
                 slug: 'paracetamol-500-mg',
                 composition: 'Paracetamol 500 mg',
-                drugClass: DrugClass::ObatBebas,
-                dosageForm: 'Tablet',
                 unit: 'BOX',
                 stock: 64,
                 imageUrl: $placeholderImage,
@@ -166,8 +139,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'Paracetamol Sirup',
                 slug: 'paracetamol-sirup-120-mg',
                 composition: 'Paracetamol 120 mg/5 ml',
-                drugClass: DrugClass::ObatBebas,
-                dosageForm: 'Sirup',
                 unit: 'C BOTOL',
                 stock: 58,
                 imageUrl: $placeholderImage,
@@ -178,8 +149,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'Paracetamol',
                 slug: 'paracetamol-650-mg',
                 composition: 'Paracetamol 650 mg',
-                drugClass: DrugClass::ObatBebas,
-                dosageForm: 'Tablet',
                 unit: 'BOX',
                 stock: 18,
                 imageUrl: $placeholderImage,
@@ -190,8 +159,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'Paracetamol Drops',
                 slug: 'paracetamol-drops-100-mg',
                 composition: 'Paracetamol 100 mg/ml',
-                drugClass: DrugClass::ObatBebas,
-                dosageForm: 'Drops',
                 unit: 'C BOTOL',
                 stock: 0,
                 imageUrl: $placeholderImage,
@@ -202,8 +169,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'Paracetamol Anak',
                 slug: 'paracetamol-anak-160-mg',
                 composition: 'Paracetamol 160 mg/5 ml',
-                drugClass: DrugClass::ObatBebas,
-                dosageForm: 'Sirup',
                 unit: 'BOTOL',
                 stock: 72,
                 imageUrl: $placeholderImage,
@@ -214,8 +179,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'Paracetamol Kaplet',
                 slug: 'paracetamol-kaplet-500-mg',
                 composition: 'Paracetamol 500 mg',
-                drugClass: DrugClass::ObatBebas,
-                dosageForm: 'Kaplet',
                 unit: 'BOX',
                 stock: 0,
                 imageUrl: $placeholderImage,
@@ -226,8 +189,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'Ibuprofen',
                 slug: 'ibuprofen-400-mg',
                 composition: 'Ibuprofen 400 mg',
-                drugClass: DrugClass::ObatBebasTerbatas,
-                dosageForm: 'Tablet',
                 unit: 'BOX',
                 stock: 16,
                 imageUrl: $placeholderImage,
@@ -238,8 +199,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'OBH Combi',
                 slug: 'obh-combi-sirup',
                 composition: 'Succus Liquiritiae 167 mg, Paracetamol 150 mg',
-                drugClass: DrugClass::ObatBebasTerbatas,
-                dosageForm: 'Sirup',
                 unit: 'C BOTOL',
                 stock: 61,
                 imageUrl: $placeholderImage,
@@ -250,8 +209,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'Promag',
                 slug: 'promag-tablet',
                 composition: 'Hydrotalcite 200 mg, Mg(OH)2 150 mg',
-                drugClass: DrugClass::ObatBebas,
-                dosageForm: 'Tablet',
                 unit: 'BOX',
                 stock: 58,
                 imageUrl: $placeholderImage,
@@ -262,8 +219,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'Antasida Doen',
                 slug: 'antasida-doen',
                 composition: 'Al(OH)3 200 mg, Mg(OH)2 200 mg',
-                drugClass: DrugClass::ObatBebas,
-                dosageForm: 'Tablet',
                 unit: 'BOX',
                 stock: 64,
                 imageUrl: $placeholderImage,
@@ -274,8 +229,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'CTM 4 mg',
                 slug: 'ctm-4-mg',
                 composition: 'Chlorpheniramine Maleate 4 mg',
-                drugClass: DrugClass::ObatBebas,
-                dosageForm: 'Tablet',
                 unit: 'BOX',
                 stock: 48,
                 imageUrl: $placeholderImage,
@@ -286,8 +239,6 @@ final class PlaceholderProductRepository implements ProductRepository
                 name: 'Vitamin C 500 mg',
                 slug: 'vitamin-c-500-mg',
                 composition: 'Ascorbic Acid 500 mg',
-                drugClass: DrugClass::Suplemen,
-                dosageForm: 'Tablet',
                 unit: 'BOX',
                 stock: 75,
                 imageUrl: $placeholderImage,

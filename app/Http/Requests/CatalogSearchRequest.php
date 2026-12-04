@@ -3,7 +3,6 @@
 namespace App\Http\Requests;
 
 use App\Data\CatalogSearchFilter;
-use App\Enums\DrugClass;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -15,13 +14,6 @@ class CatalogSearchRequest extends FormRequest
      * @var list<int>
      */
     public const array PER_PAGE_OPTIONS = [6, 8, 12, 16];
-
-    /**
-     * Allowed dosage form chips in the search sidebar.
-     *
-     * @var list<string>
-     */
-    public const array DOSAGE_FORMS = ['Tablet', 'Sirup', 'Kaplet', 'Drops'];
 
     /**
      * Allowed category slugs for search filtering.
@@ -66,10 +58,6 @@ class CatalogSearchRequest extends FormRequest
             'q' => ['sometimes', 'nullable', 'string', 'max:100'],
             'categories' => ['sometimes', 'array'],
             'categories.*' => ['string', Rule::in(array_keys(self::CATEGORY_OPTIONS))],
-            'drug_classes' => ['sometimes', 'array'],
-            'drug_classes.*' => ['string', Rule::in(array_column(DrugClass::cases(), 'value'))],
-            'dosage_forms' => ['sometimes', 'array'],
-            'dosage_forms.*' => ['string', Rule::in(self::DOSAGE_FORMS)],
             'in_stock' => ['sometimes', 'boolean'],
             'sort' => ['sometimes', 'string', Rule::in(array_keys(self::SORT_OPTIONS))],
             'per_page' => ['sometimes', 'integer', Rule::in(self::PER_PAGE_OPTIONS)],
@@ -84,8 +72,6 @@ class CatalogSearchRequest extends FormRequest
         return new CatalogSearchFilter(
             query: trim((string) ($validated['q'] ?? '')),
             categories: array_values($validated['categories'] ?? []),
-            drugClasses: array_values($validated['drug_classes'] ?? []),
-            dosageForms: array_values($validated['dosage_forms'] ?? []),
             inStockOnly: (bool) ($validated['in_stock'] ?? false),
             sort: (string) ($validated['sort'] ?? 'relevant'),
         );

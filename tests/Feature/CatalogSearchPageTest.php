@@ -24,19 +24,6 @@ it('filters products by category and shows active filter chip', function (): voi
         ->assertSee('Hapus semua');
 });
 
-it('filters products by drug class and dosage form', function (): void {
-    $this->get(route('catalog.search', ['drug_classes' => ['suplemen']]))
-        ->assertSuccessful()
-        ->assertSee('Vitamin C 500 mg')
-        ->assertDontSee('Paracetamol Sirup');
-
-    $this->get(route('catalog.search', ['dosage_forms' => ['Sirup']]))
-        ->assertSuccessful()
-        ->assertSee('Paracetamol Sirup')
-        ->assertSee('Paracetamol Anak')
-        ->assertDontSee('Paracetamol Kaplet');
-});
-
 it('sorts products alphabetically when name_asc is selected', function (): void {
     $this->get(route('catalog.search', ['sort' => 'name_asc', 'per_page' => 12]))
         ->assertSuccessful()

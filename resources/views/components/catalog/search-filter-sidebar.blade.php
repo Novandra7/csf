@@ -2,8 +2,6 @@
     'filter',
     'facets',
     'categoryOptions',
-    'drugClassOptions',
-    'dosageForms',
     'clearAllUrl',
     'perPage',
     'mode' => 'desktop',
@@ -108,86 +106,6 @@
                     </span>
                     <span class="text-xs leading-[1.2] text-placeholder">
                         {{ $facets['categories'][$slug] ?? 0 }}
-                    </span>
-                </label>
-            @endforeach
-        </div>
-    </fieldset>
-
-    <div class="h-px w-full bg-[#ede3de]"></div>
-
-    <fieldset class="space-y-3">
-        <legend class="text-[13px] font-semibold leading-[1.2] text-ink">
-            Jenis obat
-        </legend>
-
-        <div class="space-y-2.5">
-            @foreach ($drugClassOptions as $value => $label)
-                @php
-                    $checked = in_array($value, $filter->drugClasses, true);
-                @endphp
-                <label class="flex cursor-pointer items-center gap-2.5">
-                    <span class="relative flex size-[18px] shrink-0 items-center justify-center">
-                        <input
-                            type="checkbox"
-                            name="drug_classes[]"
-                            value="{{ $value }}"
-                            @checked($checked)
-                            @if ($autoSubmit) @change="submitForm($el.form)" @endif
-                            class="peer sr-only"
-                        >
-                        <span class="flex size-[18px] items-center justify-center rounded-[5px] border border-[#e5d5cf] bg-white transition peer-checked:border-brand peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-brand/40">
-                            <img
-                                src="{{ asset('images/catalog/icon-check.svg') }}"
-                                alt=""
-                                @class([
-                                    'size-3 transition',
-                                    'opacity-100' => $checked,
-                                    'opacity-0 peer-checked:opacity-100' => ! $checked,
-                                ])
-                                width="12"
-                                height="12"
-                                aria-hidden="true"
-                            >
-                        </span>
-                    </span>
-                    <span @class([
-                        'min-w-0 flex-1 text-[13px] leading-[1.2] text-ink-soft',
-                        'font-medium' => $checked,
-                    ])>
-                        {{ $label }}
-                    </span>
-                    <span class="text-xs leading-[1.2] text-placeholder">
-                        {{ $facets['drug_classes'][$value] ?? 0 }}
-                    </span>
-                </label>
-            @endforeach
-        </div>
-    </fieldset>
-
-    <div class="h-px w-full bg-[#ede3de]"></div>
-
-    <fieldset class="space-y-3">
-        <legend class="text-[13px] font-semibold leading-[1.2] text-ink">
-            Bentuk sediaan
-        </legend>
-
-        <div class="flex flex-wrap gap-2">
-            @foreach ($dosageForms as $form)
-                @php
-                    $selected = in_array($form, $filter->dosageForms, true);
-                @endphp
-                <label class="cursor-pointer">
-                    <input
-                        type="checkbox"
-                        name="dosage_forms[]"
-                        value="{{ $form }}"
-                        @checked($selected)
-                        @if ($autoSubmit) @change="submitForm($el.form)" @endif
-                        class="peer sr-only"
-                    >
-                    <span class="inline-flex items-center rounded-full border border-line-chip bg-white px-3.5 py-2 text-[13px] font-medium leading-[1.2] text-ink-soft transition hover:border-brand peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white">
-                        {{ $form }}
                     </span>
                 </label>
             @endforeach

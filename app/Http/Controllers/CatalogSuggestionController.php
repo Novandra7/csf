@@ -34,8 +34,6 @@ class CatalogSuggestionController extends Controller
                 'slug' => $product->slug,
                 'composition' => $product->composition,
                 'shortComposition' => $this->shortenComposition($product),
-                'drugClassLabel' => mb_strtoupper($product->drugClass->label()),
-                'dosageForm' => mb_strtoupper($product->dosageForm),
                 'unit' => $product->unit,
                 'manufacturer' => $product->manufacturer,
                 'stockLevel' => $product->stockLevel(),

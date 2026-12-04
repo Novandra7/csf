@@ -2,16 +2,12 @@
 
 namespace App\Data;
 
-use App\Enums\DrugClass;
-
 final readonly class ProductData
 {
     public function __construct(
         public string $name,
         public string $slug,
         public string $composition,
-        public DrugClass $drugClass,
-        public string $dosageForm,
         public string $unit,
         public int $stock,
         public string $imageUrl,
@@ -64,10 +60,9 @@ final readonly class ProductData
         }
 
         return sprintf(
-            '%s merupakan produk farmasi dengan kandungan %s yang digunakan sesuai indikasi dan petunjuk pemakaian. Dikemas dalam bentuk %s yang praktis, produk ini tersedia dalam satuan %s dengan stok yang dapat disesuaikan berdasarkan ketersediaan produk.',
+            '%s merupakan produk farmasi dengan kandungan %s yang digunakan sesuai indikasi dan petunjuk pemakaian. Produk ini tersedia dalam satuan %s dengan stok yang dapat disesuaikan berdasarkan ketersediaan produk.',
             $this->name,
             $this->composition,
-            mb_strtolower($this->dosageForm),
             mb_strtolower($this->unit),
         );
     }

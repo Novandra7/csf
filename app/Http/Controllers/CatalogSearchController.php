@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Contracts\ProductRepository;
 use App\Data\CatalogSearchFilter;
-use App\Enums\DrugClass;
 use App\Http\Requests\CatalogSearchRequest;
 use Illuminate\Contracts\View\View;
 
@@ -19,23 +18,15 @@ class CatalogSearchController extends Controller
         $paginator = $products->search($filter, $perPage, $request->page())->withQueryString();
         $facets = $products->facetCounts($filter);
 
-        $drugClassOptions = [
-            DrugClass::ObatBebas->value => 'Obat bebas',
-            DrugClass::ObatBebasTerbatas->value => 'Obat bebas terbatas',
-            DrugClass::Suplemen->value => 'Suplemen',
-        ];
-
         return view('catalog.search', [
             'products' => $paginator,
             'filter' => $filter,
             'facets' => $facets,
             'categoryOptions' => CatalogSearchRequest::CATEGORY_OPTIONS,
-            'drugClassOptions' => $drugClassOptions,
-            'dosageForms' => CatalogSearchRequest::DOSAGE_FORMS,
             'sortOptions' => CatalogSearchRequest::SORT_OPTIONS,
             'perPageOptions' => CatalogSearchRequest::PER_PAGE_OPTIONS,
             'perPage' => $perPage,
-            'activeChips' => $this->buildActiveChips($filter, $drugClassOptions, $perPage),
+            'activeChips' => $this->buildActiveChips($filter, $perPage),
             'clearAllUrl' => $this->buildUrl($filter, $perPage, resetFilters: true),
             'relatedSearches' => [
                 'paracetamol 500 mg',
@@ -48,12 +39,10 @@ class CatalogSearchController extends Controller
     /**
      * Build removable active filter chips with their target URLs.
      *
-     * @param  array<string, string>  $drugClassOptions
      * @return list<array{label: string, remove_url: string}>
      */
     private function buildActiveChips(
         CatalogSearchFilter $filter,
-        array $drugClassOptions,
         int $perPage,
     ): array {
         $chips = [];
@@ -63,21 +52,6 @@ class CatalogSearchController extends Controller
             $chips[] = [
                 'label' => $label,
                 'remove_url' => $this->buildUrl($filter, $perPage, removeCategory: $categorySlug),
-            ];
-        }
-
-        foreach ($filter->drugClasses as $drugClassValue) {
-            $label = $drugClassOptions[$drugClassValue] ?? (DrugClass::tryFrom($drugClassValue)?->label() ?? $drugClassValue);
-            $chips[] = [
-                'label' => $label,
-                'remove_url' => $this->buildUrl($filter, $perPage, removeDrugClass: $drugClassValue),
-            ];
-        }
-
-        foreach ($filter->dosageForms as $dosageForm) {
-            $chips[] = [
-                'label' => $dosageForm,
-                'remove_url' => $this->buildUrl($filter, $perPage, removeDosageForm: $dosageForm),
             ];
         }
 
@@ -96,8 +70,6 @@ class CatalogSearchController extends Controller
         int $perPage,
         bool $resetFilters = false,
         ?string $removeCategory = null,
-        ?string $removeDrugClass = null,
-        ?string $removeDosageForm = null,
         bool $clearInStock = false,
     ): string {
         $params = [];
@@ -114,24 +86,6 @@ class CatalogSearchController extends Controller
 
             if ($categories !== []) {
                 $params['categories'] = $categories;
-            }
-
-            $drugClasses = array_values(array_filter(
-                $filter->drugClasses,
-                fn (string $item): bool => $item !== $removeDrugClass,
-            ));
-
-            if ($drugClasses !== []) {
-                $params['drug_classes'] = $drugClasses;
-            }
-
-            $dosageForms = array_values(array_filter(
-                $filter->dosageForms,
-                fn (string $item): bool => $item !== $removeDosageForm,
-            ));
-
-            if ($dosageForms !== []) {
-                $params['dosage_forms'] = $dosageForms;
             }
 
             if ($filter->inStockOnly && ! $clearInStock) {

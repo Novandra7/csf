@@ -23,9 +23,9 @@ interface ProductRepository
     public function search(CatalogSearchFilter $filter, int $perPage, int $page = 1): LengthAwarePaginator;
 
     /**
-     * Compute facet counts for categories and drug classes.
+     * Compute facet counts for categories.
      *
-     * @return array{categories: array<string, int>, drug_classes: array<string, int>}
+     * @return array{categories: array<string, int>}
      */
     public function facetCounts(CatalogSearchFilter $filter): array;
 
