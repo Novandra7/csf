@@ -54,3 +54,16 @@ it('includes the interactive search modal markup on the catalog page', function 
         ->assertSee('KATA KUNCI TERKAIT')
         ->assertSee('Ketik minimal 2 huruf');
 });
+
+it('shows a short page list with gaps when there are many pages', function (): void {
+    Product::factory()->count(200)->create();
+
+    $html = $this->get(route('catalog.index', ['page' => 12]))
+        ->assertSuccessful()
+        ->assertSee('Menampilkan 89-96 dari 200 produk')
+        ->getContent();
+
+    preg_match('/<nav aria-label="Navigasi halaman katalog".*?<\/nav>/s', $html, $navigation);
+
+    expect(preg_replace('/\s+/', ' ', trim(strip_tags($navigation[0]))))->toBe('Halaman 12 dari 25 1 2 ... 11 12 13 ... 24 25');
+});

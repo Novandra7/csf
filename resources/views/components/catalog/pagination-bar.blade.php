@@ -8,7 +8,7 @@
 <div class="border-t border-line-divider pt-6">
     <div class="flex flex-col items-center gap-4 lg:flex-row lg:justify-between">
         <p class="text-sm leading-[1.2] text-ink-pagination sm:text-base">
-            Menampilkan {{ $paginator->firstItem() ?? 0 }}-{{ $paginator->lastItem() ?? 0 }} dari {{ $paginator->total() }} {{ $itemLabel }}
+            Menampilkan {{ number_format($paginator->firstItem() ?? 0, 0, ',', '.') }}-{{ number_format($paginator->lastItem() ?? 0, 0, ',', '.') }} dari {{ number_format($paginator->total(), 0, ',', '.') }} {{ $itemLabel }}
         </p>
 
         <div class="flex items-center gap-3.5">
@@ -77,22 +77,31 @@
                 </a>
             @endif
 
-            <div class="flex items-center gap-1.5">
-                @foreach ($paginator->getUrlRange(1, $paginator->lastPage()) as $pageNumber => $url)
-                    @if ($pageNumber === $paginator->currentPage())
+            <span class="text-sm text-ink-pagination sm:hidden">
+                Halaman <span class="font-semibold">{{ number_format($paginator->currentPage(), 0, ',', '.') }}</span> dari {{ number_format($paginator->lastPage(), 0, ',', '.') }}
+            </span>
+
+            <div class="hidden items-center gap-1.5 sm:flex">
+                {{-- Middle links only: the first and last entries are the previous/next arrows rendered above and below. --}}
+                @foreach ($paginator->onEachSide(1)->linkCollection()->slice(1, -1) as $link)
+                    @if ($link['active'])
                         <span
                             aria-current="page"
                             class="flex size-[34px] items-center justify-center rounded-[7px] bg-brand text-sm font-medium text-white"
                         >
-                            {{ $pageNumber }}
+                            {{ $link['label'] }}
+                        </span>
+                    @elseif ($link['url'] === null)
+                        <span class="flex size-[34px] items-center justify-center text-sm text-ink-soft" aria-hidden="true">
+                            {{ $link['label'] }}
                         </span>
                     @else
                         <a
-                            href="{{ $url }}"
+                            href="{{ $link['url'] }}"
                             data-search-nav
                             class="flex size-[34px] items-center justify-center rounded-[7px] bg-surface-pager text-sm text-ink-pagination transition hover:bg-tile-coral"
                         >
-                            {{ $pageNumber }}
+                            {{ $link['label'] }}
                         </a>
                     @endif
                 @endforeach
