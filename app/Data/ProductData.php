@@ -2,6 +2,8 @@
 
 namespace App\Data;
 
+use App\Enums\StockLevel;
+
 final readonly class ProductData
 {
     public function __construct(
@@ -24,15 +26,7 @@ final readonly class ProductData
 
     public function stockLevel(): string
     {
-        if ($this->stock > 25) {
-            return 'safe';
-        }
-
-        if ($this->stock > 0) {
-            return 'low';
-        }
-
-        return 'empty';
+        return StockLevel::fromStock($this->stock)->value;
     }
 
     public function stockBadgeLabel(): string
@@ -47,8 +41,8 @@ final readonly class ProductData
     public function stockCountLabel(): string
     {
         return match ($this->stockLevel()) {
-            'safe' => '> 50 produk',
-            'low' => '< 25 produk',
+            'safe' => '> '.StockLevel::LOW_THRESHOLD.' produk',
+            'low' => '≤ '.StockLevel::LOW_THRESHOLD.' produk',
             default => '0 produk',
         };
     }

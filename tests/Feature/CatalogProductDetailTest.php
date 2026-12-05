@@ -11,7 +11,7 @@ it('renders the product detail page for a valid product slug', function (): void
         ->assertSee('Semua Katalog')
         ->assertSee('Paracetamol')
         ->assertSee('Stok aman')
-        ->assertSee('> 50 produk')
+        ->assertSee('> 10 produk')
         ->assertSee('Detail Produk')
         ->assertSee('Kelompok')
         ->assertSee('SANBE')
@@ -27,7 +27,7 @@ it('renders the appropriate stock badge for low stock and out of stock products 
     $this->get(route('catalog.show', 'paracetamol-650-mg'))
         ->assertSuccessful()
         ->assertSee('Stok menipis')
-        ->assertSee('< 25 produk')
+        ->assertSee('≤ 10 produk')
         ->assertSee('IFARS');
 
     $this->get(route('catalog.show', 'paracetamol-drops-100-mg'))
