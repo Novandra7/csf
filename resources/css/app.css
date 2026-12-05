@@ -45,6 +45,23 @@
     --color-notice-muted: #ffffff;
     --color-footer-bg: #fef5f1;
 
+    --color-admin-ink: #1f2937;
+    --color-admin-muted: #6b7280;
+    --color-admin-placeholder: #9ca3af;
+    --color-admin-brand: #e5484d;
+    --color-admin-brand-subtle: #fdecea;
+    --color-admin-line: #f0e4e1;
+    --color-admin-input-line: #e3d3cf;
+    --color-admin-surface: #fbf6f4;
+    --color-admin-track: #f6e7e4;
+    --color-stock-safe: #1e8e4e;
+    --color-stock-safe-bg: #f2faf5;
+    --color-stock-safe-icon-bg: #e6f6ec;
+    --color-stock-low: #b7791f;
+    --color-stock-low-bg: #fff4db;
+    --color-stock-empty: #d93025;
+    --color-stock-empty-bg: #fde8e6;
+
     --shadow-card: 0px 8px 24px 0px rgba(21, 62, 59, 0.07);
     --shadow-product: 0px 8px 12px 0px rgba(21, 62, 59, 0.07);
     --shadow-input: 0px 4px 12px 0px rgba(21, 62, 59, 0.05);
