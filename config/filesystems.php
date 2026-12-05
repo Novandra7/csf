@@ -17,6 +17,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Product Image Disk
+    |--------------------------------------------------------------------------
+    |
+    | Disk for uploaded product photos: "public" locally, "s3" pointed at
+    | Cloudflare R2 in production (see the AWS_* keys in .env.example).
+    |
+    */
+
+    'product_disk' => env('FILESYSTEM_PRODUCT_DISK', 'public'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Filesystem Disks
     |--------------------------------------------------------------------------
     |
@@ -56,7 +68,7 @@ return [
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),
-            'throw' => false,
+            'throw' => true,
             'report' => false,
         ],
 

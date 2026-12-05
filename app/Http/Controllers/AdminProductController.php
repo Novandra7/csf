@@ -9,8 +9,8 @@ use App\Models\Product;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
+use RuntimeException;
+use Throwable;
 
 class AdminProductController extends Controller
 {
@@ -57,12 +57,19 @@ class AdminProductController extends Controller
     {
         $attributes = $request->productAttributes();
 
-        // shortcut: names are unique but two names can still share a slug (e.g. "A+B" and "A B"); add a suffix when that shows up in real data.
-        Product::query()->create([
-            ...$attributes,
-            'slug' => Str::slug($attributes['name']),
-            'image_path' => $this->storeImage($request->file('image')),
-        ]);
+        $imagePath = $this->storeImage($request->file('image'));
+
+        try {
+            Product::query()->create([
+                ...$attributes,
+                'slug' => Product::uniqueSlug($attributes['name']),
+                'image_path' => $imagePath,
+            ]);
+        } catch (Throwable $exception) {
+            $this->deleteImage($imagePath);
+
+            throw $exception;
+        }
 
         return to_route('admin.products.index')->with('status', 'Produk berhasil ditambahkan.');
     }
@@ -73,11 +80,17 @@ class AdminProductController extends Controller
         $previousImagePath = $product->image_path;
         $newImagePath = $this->storeImage($request->file('image'));
 
-        $product->update([
-            ...$attributes,
-            'slug' => Str::slug($attributes['name']),
-            'image_path' => $newImagePath ?? $previousImagePath,
-        ]);
+        try {
+            $product->update([
+                ...$attributes,
+                'slug' => $attributes['name'] === $product->name ? $product->slug : Product::uniqueSlug($attributes['name'], $product->id),
+                'image_path' => $newImagePath ?? $previousImagePath,
+            ]);
+        } catch (Throwable $exception) {
+            $this->deleteImage($newImagePath);
+
+            throw $exception;
+        }
 
         if ($newImagePath !== null) {
             $this->deleteImage($previousImagePath);
@@ -96,13 +109,17 @@ class AdminProductController extends Controller
 
     private function storeImage(?UploadedFile $image): ?string
     {
-        return $image?->store(self::IMAGE_DIRECTORY, 'public') ?: null;
+        if ($image === null) {
+            return null;
+        }
+
+        return Product::imageDisk()->putFile(self::IMAGE_DIRECTORY, $image) ?: throw new RuntimeException('Foto produk gagal disimpan.');
     }
 
     private function deleteImage(?string $imagePath): void
     {
         if ($imagePath !== null) {
-            Storage::disk('public')->delete($imagePath);
+            Product::imageDisk()->delete($imagePath);
         }
     }
 }

@@ -35,6 +35,11 @@ class AdminProductImportRequest extends FormRequest
     private const int HEADER_SEARCH_ROWS = 10;
 
     /**
+     * Largest uncompressed XML part read into memory, so a small zip cannot expand into gigabytes.
+     */
+    private const int MAX_PART_BYTES = 50 * 1024 * 1024;
+
+    /**
      * Determine if the user is authorized to make this request.
      */
     public function authorize(): bool
@@ -266,6 +271,12 @@ class AdminProductImportRequest extends FormRequest
 
     private function readXml(ZipArchive $zip, string $path): ?SimpleXMLElement
     {
+        $size = $zip->statName($path)['size'] ?? 0;
+
+        if ($size > self::MAX_PART_BYTES) {
+            $this->fail('Isi file Excel terlalu besar untuk diproses.');
+        }
+
         $contents = $zip->getFromName($path);
 
         if ($contents === false) {

@@ -19,7 +19,7 @@
             @if ($stockDate)
                 <span class="inline-flex items-center gap-2 rounded-xl border border-admin-line bg-white px-3.5 py-2.5 text-[13px] font-medium text-admin-muted">
                     <img src="{{ asset('images/admin/icon-calendar.svg') }}" alt="" width="16" height="16" aria-hidden="true">
-                    Data stok per {{ $stockDate->translatedFormat('j F Y') }}
+                    Terakhir diperbarui {{ $stockDate->translatedFormat('j F Y') }}
                 </span>
             @endif
 

@@ -99,3 +99,42 @@ it('deletes a product together with its image', function (): void {
     $this->assertModelMissing($product);
     Storage::disk('public')->assertMissing('products/acdat.png');
 });
+
+it('keeps a suffixed slug when editing a product whose name shares a slug with another', function (): void {
+    Product::factory()->create(['name' => "ACNOL 10'S", 'slug' => 'acnol-10s']);
+    $product = Product::factory()->create(['name' => 'ACNOL 10S', 'slug' => 'acnol-10s-2']);
+
+    $this->put(route('admin.products.update', $product), [
+        'unit' => $product->unit,
+        'name' => 'ACNOL 10S',
+        'manufacturer_id' => $product->manufacturer_id,
+        'stock' => 3,
+    ])->assertSessionHasNoErrors();
+
+    expect($product->fresh())->slug->toBe('acnol-10s-2')->stock->toBe(3);
+
+    $this->post(route('admin.products.store'), [
+        'unit' => 'PCS',
+        'name' => 'ACNOL-10S',
+        'manufacturer_id' => $product->manufacturer_id,
+        'stock' => 1,
+    ])->assertSessionHasNoErrors();
+
+    expect(Product::query()->where('name', 'ACNOL-10S')->value('slug'))->toBe('acnol-10s-3');
+});
+
+it('stores product images on the configured product disk', function (): void {
+    config(['filesystems.product_disk' => 's3']);
+    Storage::fake('s3');
+
+    $this->post(route('admin.products.store'), [
+        'image' => UploadedFile::fake()->image('acdat.png'),
+        'unit' => 'BOX',
+        'name' => 'ACDAT CR 5G',
+        'manufacturer_id' => Manufacturer::factory()->create()->id,
+        'stock' => 67,
+    ])->assertSessionHasNoErrors();
+
+    Storage::disk('s3')->assertExists(Product::query()->sole()->image_path);
+    Storage::disk('public')->assertDirectoryEmpty('products');
+});

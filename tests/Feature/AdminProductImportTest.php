@@ -70,7 +70,7 @@ it('creates new products from every stock sheet and skips existing ones', functi
         'Worksheet' => [
             ['Stock PT. CAHAYA SINTESA FARMA 12-11-2026'],
             ['Kode', 'Nama Produk', 'Kelompok', 'Stock', 'Satuan', 'Hna', 'HNA+PPN'],
-            [2733, 'ACDAT  CR 5G ', 'IFARS', 67, 'c tube', 11066, 12284],
+            [2733, 'ACDAT  CR 5G ', 'Ifars', 67, 'c tube', 11066, 12284],
             [3964, 'ACIFAR 400MG KAPL @100', 'IFARS', 64, 'BOX', 32462, 36033],
             [4001, "ACNOL 10'S", 'LAIN-LAIN', 3, 'PCS', 0, 0],
             [null, null, null, null, null, null, null],
@@ -103,7 +103,7 @@ it('creates new products from every stock sheet and skips existing ones', functi
         ->slug->toBe('acnol-10s-2')
         ->is_non_dot->toBeTrue();
 
-    expect(Manufacturer::query()->where('name', 'LAIN-LAIN')->exists())->toBeTrue();
+    expect(Manufacturer::query()->pluck('name')->sort()->values()->all())->toBe(['IFARS', 'LAIN-LAIN']);
 });
 
 it('rejects the whole file when a row has an invalid stock', function (): void {

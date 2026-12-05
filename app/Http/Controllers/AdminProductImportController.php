@@ -7,7 +7,6 @@ use App\Models\Manufacturer;
 use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 
 class AdminProductImportController extends Controller
 {
@@ -21,12 +20,11 @@ class AdminProductImportController extends Controller
         $rows = $request->productRows();
 
         [$createdCount, $skippedCount] = DB::transaction(function () use ($rows): array {
-            $manufacturerIds = Manufacturer::query()->pluck('id', 'name')->all();
-            $manufacturerSlugs = array_flip(Manufacturer::query()->pluck('slug')->all());
+            // Keys are uppercased because MySQL compares names case-insensitively.
+            $manufacturerIds = Manufacturer::query()->pluck('id', 'name')->mapWithKeys(fn (int $id, string $name): array => [mb_strtoupper($name) => $id])->all();
             $products = Product::query()->get(['id', 'code', 'name', 'slug', 'is_non_dot']);
             $productsByCode = $products->whereNotNull('code')->keyBy('code')->all();
             $productsByName = $products->keyBy(fn (Product $product): string => mb_strtoupper($product->name))->all();
-            $productSlugs = array_flip($products->pluck('slug')->all());
             $createdCount = 0;
             $skippedCount = 0;
 
@@ -45,16 +43,17 @@ class AdminProductImportController extends Controller
                     continue;
                 }
 
-                $manufacturerIds[$row['manufacturer']] ??= Manufacturer::query()->create([
+                $manufacturerKey = mb_strtoupper($row['manufacturer']);
+                $manufacturerIds[$manufacturerKey] ??= Manufacturer::query()->create([
                     'name' => $row['manufacturer'],
-                    'slug' => $this->uniqueSlug($row['manufacturer'], $manufacturerSlugs),
+                    'slug' => Manufacturer::uniqueSlug($row['manufacturer']),
                 ])->id;
 
                 $product = Product::query()->create([
-                    'manufacturer_id' => $manufacturerIds[$row['manufacturer']],
+                    'manufacturer_id' => $manufacturerIds[$manufacturerKey],
                     'code' => $row['code'],
                     'name' => $row['name'],
-                    'slug' => $this->uniqueSlug($row['name'], $productSlugs),
+                    'slug' => Product::uniqueSlug($row['name']),
                     'unit' => $row['unit'],
                     'stock' => $row['stock'],
                     'is_non_dot' => $row['is_non_dot'],
@@ -73,24 +72,5 @@ class AdminProductImportController extends Controller
 
         return to_route('admin.products.index')
             ->with('status', "Import selesai: {$createdCount} produk baru, {$skippedCount} produk sudah ada dilewati.");
-    }
-
-    /**
-     * Slug for the name, suffixed when another record already uses it.
-     *
-     * @param  array<string, mixed>  $takenSlugs
-     */
-    private function uniqueSlug(string $name, array &$takenSlugs): string
-    {
-        $baseSlug = Str::slug($name) ?: 'item';
-        $slug = $baseSlug;
-
-        for ($suffix = 2; isset($takenSlugs[$slug]); $suffix++) {
-            $slug = "{$baseSlug}-{$suffix}";
-        }
-
-        $takenSlugs[$slug] = true;
-
-        return $slug;
     }
 }

@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Enums\StockLevel;
+use App\Models\Concerns\HasUniqueSlug;
 use Database\Factories\ProductFactory;
+use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -15,7 +17,7 @@ use Illuminate\Support\Facades\Storage;
 class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
-    use HasFactory;
+    use HasFactory, HasUniqueSlug;
 
     /**
      * Get the attributes that should be cast.
@@ -51,9 +53,17 @@ class Product extends Model
         return StockLevel::fromStock($this->stock);
     }
 
+    /**
+     * Disk holding product photos: the public disk locally, Cloudflare R2 in production.
+     */
+    public static function imageDisk(): Filesystem
+    {
+        return Storage::disk(config('filesystems.product_disk'));
+    }
+
     public function imageUrl(): ?string
     {
-        return $this->image_path === null ? null : Storage::disk('public')->url($this->image_path);
+        return $this->image_path === null ? null : self::imageDisk()->url($this->image_path);
     }
 
     /**
