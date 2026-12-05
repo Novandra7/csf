@@ -1,4 +1,4 @@
-<x-layouts.app title="Hasil Pencarian — Cahaya Sintesa Farma">
+<x-layouts.app title="Hasil Pencarian">
     <div
         x-data="catalogSearchPage()"
         @click="handleLinkClick($event)"

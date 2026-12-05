@@ -2,7 +2,7 @@
     $currentSortLabel = $sortOptions[$filter->sort] ?? $sortOptions['products_desc'];
 @endphp
 
-<x-layouts.app title="Katalog Berdasarkan Pabrik — Cahaya Sintesa Farma">
+<x-layouts.app title="Katalog Berdasarkan Pabrik">
     <section class="relative overflow-hidden border-b border-line/60 bg-hero-bg">
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
             <img

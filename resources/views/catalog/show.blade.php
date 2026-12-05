@@ -1,4 +1,4 @@
-<x-layouts.app :title="$product->name . ' — Cahaya Sintesa Farma'">
+<x-layouts.app :title="$product->name">
     <div class="flex flex-col gap-10 bg-white pb-10">
         <x-catalog.hero-search :show-popular-searches="false" />
 
