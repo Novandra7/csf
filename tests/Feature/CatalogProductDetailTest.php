@@ -30,6 +30,7 @@ it('renders the product detail page for a valid product slug', function (): void
         ->assertSee('Deskripsi Produk')
         ->assertSee('PARACETAMOL 500 MG dari SANBE tersedia dalam satuan box.')
         ->assertSee('PT. Cahaya Sintesa Farma')
+        ->assertSee(asset('images/placeholders/product.svg'), false)
         ->assertDontSee('Pencarian populer:');
 });
 

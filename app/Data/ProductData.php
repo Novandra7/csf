@@ -29,7 +29,7 @@ final readonly class ProductData
             slug: $product->slug,
             unit: $product->unit,
             stock: $product->stock,
-            imageUrl: $product->imageUrl() ?? asset('images/placeholders/product-akilen.png'),
+            imageUrl: $product->imageUrl() ?? asset('images/placeholders/product.svg'),
             manufacturer: $product->manufacturer->name,
             categorySlug: $product->category?->slug,
             description: $product->description,
