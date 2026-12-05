@@ -1,29 +1,40 @@
 <?php
 
+use App\Models\Product;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
 beforeEach(function (): void {
     $this->withoutVite();
 });
 
 it('renders the catalog page with default pagination', function (): void {
+    Product::factory()->create(['name' => 'ACDAT CR 5G', 'stock' => 67]);
+    Product::factory()->count(11)->create();
+
     $this->get(route('catalog.index'))
         ->assertSuccessful()
         ->assertSee('Katalog Produk')
         ->assertSee('Kategori Produk')
         ->assertSee('Obat Herbal')
-        ->assertSee('Stok aman')
+        ->assertSee('Stok tersedia')
         ->assertSee('PT. Cahaya Sintesa Farma')
-        ->assertSee('Paracetamol 500 mg')
-        ->assertDontSee('Rp8.500')
+        ->assertSee('ACDAT CR 5G')
         ->assertSee('Menampilkan 1-8 dari 12 produk');
 });
 
 it('supports changing the number of products per page', function (): void {
+    Product::factory()->count(12)->create();
+
     $this->get(route('catalog.index', ['per_page' => 12]))
         ->assertSuccessful()
         ->assertSee('Menampilkan 1-12 dari 12 produk');
 });
 
 it('paginates to the second page of products', function (): void {
+    Product::factory()->count(12)->create();
+
     $this->get(route('catalog.index', ['page' => 2]))
         ->assertSuccessful()
         ->assertSee('Menampilkan 9-12 dari 12 produk');

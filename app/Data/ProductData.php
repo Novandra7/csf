@@ -3,25 +3,37 @@
 namespace App\Data;
 
 use App\Enums\StockLevel;
+use App\Models\Product;
 
 final readonly class ProductData
 {
     public function __construct(
         public string $name,
         public string $slug,
-        public string $composition,
         public string $unit,
         public int $stock,
         public string $imageUrl,
-        public string $categorySlug = 'demam-nyeri',
+        public string $manufacturer,
+        public ?string $categorySlug = null,
         public ?string $imageBgClass = null,
-        public string $manufacturer = 'SANBE',
         public ?string $description = null,
     ) {}
 
-    public function isInStock(): bool
+    /**
+     * Build catalog data from a product with its manufacturer and category loaded.
+     */
+    public static function fromModel(Product $product): self
     {
-        return $this->stock > 0;
+        return new self(
+            name: $product->name,
+            slug: $product->slug,
+            unit: $product->unit,
+            stock: $product->stock,
+            imageUrl: $product->imageUrl() ?? asset('images/placeholders/product-akilen.png'),
+            manufacturer: $product->manufacturer->name,
+            categorySlug: $product->category?->slug,
+            description: $product->description,
+        );
     }
 
     public function stockLevel(): string
@@ -31,11 +43,7 @@ final readonly class ProductData
 
     public function stockBadgeLabel(): string
     {
-        return match ($this->stockLevel()) {
-            'safe' => 'Stok aman',
-            'low' => 'Stok menipis',
-            default => 'Stok habis',
-        };
+        return StockLevel::fromStock($this->stock)->label();
     }
 
     public function stockCountLabel(): string
@@ -54,9 +62,9 @@ final readonly class ProductData
         }
 
         return sprintf(
-            '%s merupakan produk farmasi dengan kandungan %s yang digunakan sesuai indikasi dan petunjuk pemakaian. Produk ini tersedia dalam satuan %s dengan stok yang dapat disesuaikan berdasarkan ketersediaan produk.',
+            '%s dari %s tersedia dalam satuan %s. Hubungi kami untuk informasi ketersediaan dan pemesanan.',
             $this->name,
-            $this->composition,
+            $this->manufacturer,
             mb_strtolower($this->unit),
         );
     }

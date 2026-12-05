@@ -37,22 +37,23 @@ The two parts of the app use different data paths. Keep them separate.
 
 **Catalog (read-only):**
 
-- The path is invokable controller → FormRequest → readonly DTO → repository contract → DTOs → view.
-- FormRequests (`app/Http/Requests/Catalog*Request.php`) validate the query string and build filter DTOs, for example `toFilter()` returning `App\Data\CatalogSearchFilter`.
-- Controllers depend on the contracts in `app/Contracts/`.
-- `AppServiceProvider::$bindings` binds those contracts to `app/Repositories/Placeholder/*`. These hold hard-coded in-memory data and return `App\Data\*Data` DTOs, not Eloquent models.
-- The catalog does not read the database yet. Moving it to the database means adding Eloquent-backed repositories and swapping the bindings.
-- Catalog feature tests assert on the placeholder data.
+- The path is invokable controller → FormRequest → filter DTO → repository contract → `App\Data\*Data` DTOs → view.
+- FormRequests (`app/Http/Requests/Catalog*Request.php`) validate the query string and build filter DTOs, for example `toFilter()`.
+- `AppServiceProvider::$bindings` binds the contracts in `app/Contracts/`:
+  - products and manufacturers to `app/Repositories/Eloquent/*`, which read the database and map models through `ProductData::fromModel()`;
+  - categories to `PlaceholderCategoryRepository`, a static list of category tiles tied to the design (icons, colors).
+- Category filters only match products whose `category_id` is set. Imported products have no category yet.
 
 **Admin (database):**
 
 - `AdminDashboardController` and `AdminProductController` use Eloquent models directly: `Product`, `Category`, `Manufacturer`. There is no repository layer.
 - Validation lives in `AdminProductIndexRequest` (filters) and `AdminProductRequest` (create and update).
-- Product images go on the `public` disk under `products/`. Images only show after `php artisan storage:link`.
+- Product images go under `products/` on the disk named by `config("filesystems.product_disk")` (`FILESYSTEM_PRODUCT_DISK`). Locally that is `public` (needs `php artisan storage:link`); in production it is `s3` pointed at Cloudflare R2. Always go through `Product::imageDisk()`.
 
 **Shared rules:**
 
-- `App\Enums\StockLevel` is the only place stock status is defined: Safe, Low (≤ `LOW_THRESHOLD` = 10) and Empty. Both `ProductData` (catalog) and `Product` (admin, through `scopeWhereStockLevel`) use it. Change the threshold there.
+- `App\Enums\StockLevel` is the only place stock status and its label are defined: Safe, Low (≤ `LOW_THRESHOLD` = 10) and Empty. Both `ProductData` and `Product::scopeWhereStockLevel` use it.
+- Slugs come from `HasUniqueSlug::uniqueSlug()` (on `Product` and `Manufacturer`), which adds `-2`, `-3`, … when a slug is taken. Real data has names that share a slug.
 - The schema is still in development and not deployed. Edit the existing migrations in place rather than adding new ones.
 
 **Frontend:**

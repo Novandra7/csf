@@ -32,8 +32,6 @@ class CatalogSuggestionController extends Controller
             ->map(fn (ProductData $product): array => [
                 'name' => $product->name,
                 'slug' => $product->slug,
-                'composition' => $product->composition,
-                'shortComposition' => $this->shortenComposition($product),
                 'unit' => $product->unit,
                 'manufacturer' => $product->manufacturer,
                 'stockLevel' => $product->stockLevel(),
@@ -48,16 +46,5 @@ class CatalogSuggestionController extends Controller
             'products' => $items,
             'total' => $paginator->total(),
         ]);
-    }
-
-    private function shortenComposition(ProductData $product): string
-    {
-        $baseWord = explode(' ', trim($product->name))[0] ?? '';
-
-        if ($baseWord !== '' && str_starts_with(mb_strtolower($product->composition), mb_strtolower($baseWord.' '))) {
-            return trim(mb_substr($product->composition, mb_strlen($baseWord) + 1));
-        }
-
-        return $product->composition;
     }
 }

@@ -37,7 +37,6 @@
             <h3 class="truncate text-base font-semibold leading-[1.2] text-[#292121] transition-colors delay-150 duration-300 group-hover:text-white sm:text-2xl">
                 {{ $product->name }}
             </h3>
-            <span class="sr-only">{{ $product->composition }}</span>
         </div>
 
         <div class="mt-auto pt-0.5">
