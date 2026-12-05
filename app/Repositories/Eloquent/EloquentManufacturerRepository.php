@@ -19,7 +19,6 @@ final class EloquentManufacturerRepository implements ManufacturerRepository
     {
         $query = Manufacturer::query()
             ->withCount('products')
-            ->withSum('products', 'stock')
             ->when($filter->query !== '', function (Builder $query) use ($filter): void {
                 $query->where(function (Builder $query) use ($filter): void {
                     $query->where('name', 'like', "%{$filter->query}%")
@@ -29,7 +28,6 @@ final class EloquentManufacturerRepository implements ManufacturerRepository
             ->when($filter->letter !== '', fn (Builder $query) => $query->where('name', 'like', mb_strtoupper($filter->letter).'%'));
 
         match ($filter->sort) {
-            'stock_desc' => $query->orderByDesc('products_sum_stock'),
             'name_asc' => $query->orderBy('name'),
             'name_desc' => $query->orderByDesc('name'),
             default => $query->orderByDesc('products_count'),
@@ -42,7 +40,6 @@ final class EloquentManufacturerRepository implements ManufacturerRepository
                 slug: $manufacturer->slug,
                 initials: $manufacturer->initials ?? mb_strtoupper(mb_substr($manufacturer->name, 0, 2)),
                 productCount: $manufacturer->products_count,
-                stockUnits: (int) $manufacturer->products_sum_stock,
                 tone: $manufacturer->id % 2 === 0 ? 'amber' : 'coral',
             ));
     }

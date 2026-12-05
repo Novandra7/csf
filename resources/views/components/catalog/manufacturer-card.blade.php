@@ -22,24 +22,13 @@
         </h2>
     </div>
 
-    <div class="flex items-start gap-6 leading-[1.2]">
-        <div class="flex flex-col gap-0.5">
-            <span class="text-xl font-semibold text-ink transition-colors delay-150 duration-300 group-hover:text-white">
-                {{ number_format($manufacturer->productCount, 0, ',', '.') }}
-            </span>
-            <span class="text-[10px] font-medium tracking-[1px] text-placeholder uppercase transition-colors delay-150 duration-300 group-hover:text-white/85">
-                PRODUK
-            </span>
-        </div>
-
-        <div class="flex flex-col gap-0.5">
-            <span class="text-xl font-semibold text-ink transition-colors delay-150 duration-300 group-hover:text-white">
-                {{ number_format($manufacturer->stockUnits, 0, ',', '.') }}
-            </span>
-            <span class="text-[10px] font-medium tracking-[1px] text-placeholder uppercase transition-colors delay-150 duration-300 group-hover:text-white/85">
-                UNIT STOK
-            </span>
-        </div>
+    <div class="flex flex-col gap-0.5 leading-[1.2]">
+        <span class="text-xl font-semibold text-ink transition-colors delay-150 duration-300 group-hover:text-white">
+            {{ number_format($manufacturer->productCount, 0, ',', '.') }}
+        </span>
+        <span class="text-[10px] font-medium tracking-[1px] text-placeholder uppercase transition-colors delay-150 duration-300 group-hover:text-white/85">
+            PRODUK
+        </span>
     </div>
 
     <div class="h-px w-full bg-line transition-colors delay-150 duration-300 group-hover:bg-white/25"></div>

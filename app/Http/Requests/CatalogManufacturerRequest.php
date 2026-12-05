@@ -20,7 +20,6 @@ class CatalogManufacturerRequest extends FormRequest
      */
     public const SORT_OPTIONS = [
         'products_desc' => 'Jumlah produk',
-        'stock_desc' => 'Unit stok',
         'name_asc' => 'Nama (A-Z)',
         'name_desc' => 'Nama (Z-A)',
     ];

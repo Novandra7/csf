@@ -51,3 +51,14 @@ it('validates invalid letter, sort, and per_page query parameters', function ():
     $this->get(route('catalog.manufacturers', ['per_page' => 999]))
         ->assertSessionHasErrors('per_page');
 });
+
+it('shows product counts without stock units', function (): void {
+    $this->get(route('catalog.manufacturers'))
+        ->assertSuccessful()
+        ->assertSee('PRODUK')
+        ->assertDontSee('UNIT STOK')
+        ->assertDontSee('Unit stok');
+
+    $this->get(route('catalog.manufacturers', ['sort' => 'stock_desc']))
+        ->assertSessionHasErrors('sort');
+});

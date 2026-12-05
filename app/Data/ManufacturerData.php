@@ -9,7 +9,6 @@ final readonly class ManufacturerData
         public string $slug,
         public string $initials,
         public int $productCount,
-        public int $stockUnits,
         public string $tone = 'coral',
     ) {}
 
