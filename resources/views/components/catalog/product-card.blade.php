@@ -16,28 +16,21 @@
     </div>
 
     <div class="flex min-w-0 flex-1 flex-col gap-2.5 sm:gap-3.5">
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <span class="text-[10px] font-medium uppercase leading-[1.2] tracking-[0.88px] text-brand-strong transition-colors delay-150 duration-300 group-hover:text-white sm:text-[11px]">
-                {{ $product->manufacturer }}
-            </span>
-            <img
-                src="{{ asset('images/catalog/dot-warm.svg') }}"
-                alt=""
-                class="size-1 shrink-0 transition delay-150 duration-300 group-hover:brightness-0 group-hover:invert"
-                width="4"
-                height="4"
-                aria-hidden="true"
-            >
-            <span class="text-[10px] uppercase leading-[1.2] tracking-[0.88px] text-ink-muted transition-colors delay-150 duration-300 group-hover:text-white/85 sm:text-[11px]">
-                {{ $product->unit }}
-            </span>
-        </div>
+        <h3 class="truncate text-base font-semibold leading-[1.2] text-[#292121] transition-colors delay-150 duration-300 group-hover:text-white sm:text-2xl">
+            {{ $product->name }}
+        </h3>
 
-        <div class="space-y-1">
-            <h3 class="truncate text-base font-semibold leading-[1.2] text-[#292121] transition-colors delay-150 duration-300 group-hover:text-white sm:text-2xl">
-                {{ $product->name }}
-            </h3>
-        </div>
+        <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-1 text-[10px] leading-[1.2] sm:text-[11px]">
+            <dt class="text-ink-muted transition-colors delay-150 duration-300 group-hover:text-white/85">Pabrik</dt>
+            <dd class="truncate font-medium uppercase tracking-[0.88px] text-brand-strong transition-colors delay-150 duration-300 group-hover:text-white">
+                {{ $product->manufacturer }}
+            </dd>
+
+            <dt class="text-ink-muted transition-colors delay-150 duration-300 group-hover:text-white/85">Satuan</dt>
+            <dd class="truncate uppercase tracking-[0.88px] text-ink transition-colors delay-150 duration-300 group-hover:text-white">
+                {{ $product->unit }}
+            </dd>
+        </dl>
 
         <div class="mt-auto pt-0.5">
             <x-catalog.stock-status :product="$product" :invert-count-on-group-hover="true" />

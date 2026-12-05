@@ -20,7 +20,7 @@ it('renders the catalog page with default pagination', function (): void {
         ->assertSee('Obat Herbal')
         ->assertSee('Stok tersedia')
         ->assertSee('PT. Cahaya Sintesa Farma')
-        ->assertSee('ACDAT CR 5G')
+        ->assertSeeInOrder(['ACDAT CR 5G', 'Pabrik', 'Satuan'])
         ->assertSee('Menampilkan 1-8 dari 12 produk');
 });
 
