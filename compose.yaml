@@ -32,6 +32,31 @@ services:
       interval: 5s
       retries: 20
 
+  # Daily copy of uploaded files (product photos) to a private Backblaze B2 bucket.
+  # copy, not sync: a file deleted on the server stays in the backup.
+  backup:
+    image: rclone/rclone:1
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        while true; do
+          if rclone copy /data/app/public "b2:$$B2_BUCKET/public"; then
+            echo "backup ok $$(date -u)"
+            sleep 86400
+          else
+            echo "backup failed $$(date -u), retrying in 1 hour"
+            sleep 3600
+          fi
+        done
+    environment:
+      RCLONE_CONFIG_B2_TYPE: b2
+      RCLONE_CONFIG_B2_ACCOUNT: ${B2_KEY_ID}
+      RCLONE_CONFIG_B2_KEY: ${B2_APPLICATION_KEY}
+      B2_BUCKET: ${B2_BUCKET}
+    volumes:
+      - storage:/data:ro
+
 volumes:
   storage:
   mysql:
