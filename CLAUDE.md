@@ -31,6 +31,8 @@ vendor/bin/pint --dirty --format agent            # format changed PHP
 
 Tests run on in-memory SQLite (see `phpunit.xml`). Local `.env` uses MySQL.
 
+Deploy is Docker: `docker compose up -d --build` runs FrankenPHP on port 8080 with MySQL 8.4. It reads `.env` next to `compose.yaml`. `docker/entrypoint.sh` runs `migrate --force` and `optimize` on every start, so config changes need a container restart.
+
 ## Architecture
 
 The two parts of the app use different data paths. Keep them separate.
