@@ -56,7 +56,7 @@ The two parts of the app use different data paths. Keep them separate.
 
 - `App\Enums\StockLevel` is the only place stock status and its label are defined: Safe, Low (≤ `LOW_THRESHOLD` = 10) and Empty. Both `ProductData` and `Product::scopeWhereStockLevel` use it.
 - Slugs come from `HasUniqueSlug::uniqueSlug()` (on `Product` and `Manufacturer`), which adds `-2`, `-3`, … when a slug is taken. Real data has names that share a slug.
-- The schema is still in development and not deployed. Edit the existing migrations in place rather than adding new ones.
+- The app is deployed, so every schema change needs a new migration. Don't edit migrations that are already committed.
 
 **Frontend:**
 
