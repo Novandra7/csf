@@ -18,12 +18,16 @@
             title="Data Produk"
             :subtitle="'Kelola katalog produk yang tampil di halaman user · '.$formatNumber($totalProducts).' produk'"
         >
-            <div class="flex gap-3">
-                <button type="button" class="{{ $secondaryButtonClasses }} inline-flex flex-1 items-center justify-center gap-2 lg:flex-none" @click="openImportForm()">
+            <div class="flex flex-wrap gap-3 lg:flex-nowrap">
+                <button type="button" class="{{ $secondaryButtonClasses }} inline-flex whitespace-nowrap flex-1 items-center justify-center gap-2 lg:flex-none" @click="openImportForm()">
                     <img src="{{ asset('images/admin/icon-upload.svg') }}" alt="" width="18" height="18" aria-hidden="true">
                     Import Excel
                 </button>
-                <x-admin.primary-button class="flex-1 lg:flex-none" @click="openCreateForm()">
+                <a href="{{ route('admin.products.export') }}" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-admin-brand bg-admin-brand-subtle px-[18px] py-[11px] text-sm font-semibold whitespace-nowrap text-admin-brand transition hover:bg-admin-brand/15 lg:flex-none">
+                    <img src="{{ asset('images/admin/icon-download.svg') }}" alt="" width="18" height="18" aria-hidden="true">
+                    Export Excel
+                </a>
+                <x-admin.primary-button class="basis-full whitespace-nowrap lg:basis-auto" @click="openCreateForm()">
                     <img src="{{ asset('images/admin/icon-plus.svg') }}" alt="" width="18" height="18" aria-hidden="true">
                     Tambah Produk
                 </x-admin.primary-button>

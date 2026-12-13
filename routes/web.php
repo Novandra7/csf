@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminProductController;
+use App\Http\Controllers\AdminProductExportController;
 use App\Http\Controllers\AdminProductImportController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\CatalogManufacturerController;
@@ -18,6 +19,7 @@ Route::get('/produk/{slug}', CatalogProductController::class)->name('catalog.sho
 
 Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', AdminDashboardController::class)->name('dashboard');
+    Route::get('produk/export', AdminProductExportController::class)->name('products.export');
     Route::post('produk/import', AdminProductImportController::class)->name('products.import');
     Route::resource('produk', AdminProductController::class)
         ->only(['index', 'store', 'update', 'destroy'])
