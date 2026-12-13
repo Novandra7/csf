@@ -10,6 +10,7 @@
     ];
     $secondaryButtonClasses = 'cursor-pointer rounded-xl border border-admin-line bg-white px-[18px] py-[11px] text-sm font-semibold text-admin-ink transition hover:border-admin-brand';
     $inputClasses = 'w-full rounded-[10px] border border-admin-input-line bg-white px-3.5 py-[11px] text-[13px] text-admin-ink placeholder:text-admin-placeholder focus:border-admin-brand focus:ring-2 focus:ring-admin-brand/20 focus:outline-none';
+    $editorButtonClasses = 'cursor-pointer rounded-[10px] border border-admin-input-line bg-white px-3 py-2 text-[13px] font-medium text-admin-ink transition hover:border-admin-brand';
 @endphp
 
 <x-layouts.admin title="Data Produk" active="products">
@@ -155,25 +156,63 @@
                 </div>
 
                 <x-admin.form-field label="Foto Produk" for="product-image" name="image">
-                    <div class="relative flex flex-col items-center gap-2.5 rounded-[14px] border border-dashed border-admin-input-line bg-admin-surface p-6 text-center focus-within:border-admin-brand">
-                        <input
-                            id="product-image"
-                            type="file"
-                            name="image"
-                            accept="image/png,image/jpeg"
-                            class="absolute inset-0 cursor-pointer opacity-0"
-                            @change="selectImage($event)"
+                    <div x-data="productImageEditor()" x-init="$watch('isFormOpen', (isOpen) => isOpen || resetImage())" class="flex flex-col gap-3">
+                        <div
+                            x-show="! isEditorOpen && ! editedPreviewUrl"
+                            class="relative flex flex-col items-center gap-2.5 rounded-[14px] border border-dashed border-admin-input-line bg-admin-surface p-6 text-center focus-within:border-admin-brand"
                         >
-                        <span class="flex rounded-full bg-admin-brand-subtle p-3">
-                            <img src="{{ asset('images/admin/icon-upload.svg') }}" alt="" width="24" height="24" aria-hidden="true">
-                        </span>
-                        <p class="text-[13px] font-medium text-admin-ink">
-                            <span class="font-semibold text-admin-brand">Klik untuk upload</span> atau seret file ke sini
-                        </p>
-                        <p class="text-xs text-admin-muted" x-text="imageName || 'PNG atau JPG, maks. 2 MB · Tampil di kartu katalog user'">
-                            PNG atau JPG, maks. 2 MB · Tampil di kartu katalog user
-                        </p>
-                        <span class="rounded-[10px] border border-admin-input-line bg-white px-4 py-[9px] text-[13px] font-semibold text-admin-ink">Pilih File</span>
+                            <input
+                                id="product-image"
+                                x-ref="fileInput"
+                                type="file"
+                                name="image"
+                                accept="image/png,image/jpeg"
+                                class="absolute inset-0 cursor-pointer opacity-0"
+                                @change="imageName = $event.target.files[0]?.name ?? ''; selectImage($event)"
+                            >
+                            <span class="flex rounded-full bg-admin-brand-subtle p-3">
+                                <img src="{{ asset('images/admin/icon-upload.svg') }}" alt="" width="24" height="24" aria-hidden="true">
+                            </span>
+                            <p class="text-[13px] font-medium text-admin-ink">
+                                <span class="font-semibold text-admin-brand">Klik untuk upload</span> atau seret file ke sini
+                            </p>
+                            <p class="text-xs text-admin-muted" x-text="imageName || 'PNG atau JPG, maks. 2 MB · Bisa dipotong, diperbesar, dan diputar'">
+                                PNG atau JPG, maks. 2 MB · Bisa dipotong, diperbesar, dan diputar
+                            </p>
+                            <span class="rounded-[10px] border border-admin-input-line bg-white px-4 py-[9px] text-[13px] font-semibold text-admin-ink">Pilih File</span>
+                        </div>
+
+                        <div x-show="isEditorOpen" x-cloak class="flex flex-col gap-3">
+                            <div class="h-[300px] overflow-hidden rounded-[14px] bg-admin-surface">
+                                <img x-ref="editorImage" :src="sourceUrl" alt="Foto yang sedang diedit" class="block max-w-full">
+                            </div>
+
+                            <div class="flex flex-wrap gap-2" role="toolbar" aria-label="Edit foto">
+                                <button type="button" class="{{ $editorButtonClasses }}" @click="rotate(-90)">↺ Putar kiri</button>
+                                <button type="button" class="{{ $editorButtonClasses }}" @click="rotate(90)">↻ Putar kanan</button>
+                                <button type="button" class="{{ $editorButtonClasses }}" @click="zoom(0.1)" aria-label="Perbesar">＋ Perbesar</button>
+                                <button type="button" class="{{ $editorButtonClasses }}" @click="zoom(-0.1)" aria-label="Perkecil">－ Perkecil</button>
+                                <button type="button" class="{{ $editorButtonClasses }}" @click="resetEdits()">Reset</button>
+                            </div>
+
+                            <p class="text-xs text-admin-muted">Geser kotak untuk memotong, tarik sudutnya untuk mengubah ukuran. Foto disimpan maksimal 1200 px.</p>
+
+                            <div class="flex justify-end gap-2">
+                                <button type="button" class="{{ $editorButtonClasses }}" @click="closeEditor()">Lewati edit</button>
+                                <x-admin.primary-button @click="applyEdits()" ::disabled="isApplying">Gunakan foto</x-admin.primary-button>
+                            </div>
+                        </div>
+
+                        <div x-show="! isEditorOpen && editedPreviewUrl" x-cloak class="flex items-center gap-4 rounded-[14px] border border-admin-input-line bg-admin-surface p-3">
+                            <img :src="editedPreviewUrl" alt="Hasil edit foto produk" class="size-20 shrink-0 rounded-[10px] bg-white object-contain">
+                            <div class="flex min-w-0 flex-1 flex-col gap-2">
+                                <p class="truncate text-[13px] font-medium text-admin-ink" x-text="imageName"></p>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" class="{{ $editorButtonClasses }}" @click="reopenEditor()">Edit lagi</button>
+                                    <button type="button" class="{{ $editorButtonClasses }}" @click="resetImage(); imageName = ''">Ganti foto</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </x-admin.form-field>
 

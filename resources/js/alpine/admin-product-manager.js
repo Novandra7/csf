@@ -52,10 +52,6 @@ export default function adminProductManager({ storeUrl, oldInput = null, openCre
             this.isFormOpen = false;
         },
 
-        selectImage(event) {
-            this.imageName = event.target.files[0]?.name ?? '';
-        },
-
         openImportForm() {
             this.spreadsheetName = '';
             this.isImportOpen = true;
