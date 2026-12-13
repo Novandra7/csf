@@ -1,5 +1,15 @@
-<header class="sticky top-0 z-30 overflow-hidden border-b border-line/60 bg-hero-bg">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+{{-- On mobile the header sticks 65px above the viewport so only the search bar stays, floating over the page once scrolled. --}}
+<header
+    x-data="{ isScrolled: false }"
+    @scroll.window.passive="isScrolled = window.scrollY > 65"
+    :class="isScrolled && 'max-md:pointer-events-none max-md:border-transparent max-md:bg-transparent'"
+    class="sticky -top-[65px] z-30 sm:-top-[71px] overflow-hidden border-b border-line/60 bg-hero-bg transition-colors duration-500 ease-out md:top-0"
+>
+    <div
+        aria-hidden="true"
+        :class="isScrolled && 'max-md:opacity-0'"
+        class="pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-500 ease-out"
+    >
         <img
             src="{{ asset('images/catalog/hero-bg-pattern.png') }}"
             alt=""
@@ -35,10 +45,13 @@
             method="GET"
             action="{{ route('catalog.search') }}"
             x-data="searchForm(@js(request('q', '')))"
+            :class="isScrolled && 'max-md:pointer-events-auto'"
             class="flex w-full max-w-[704px] flex-col items-center gap-4"
         >
             <div class="flex w-full items-center gap-2.5 sm:gap-3">
-                <label class="flex h-[45px] min-w-0 flex-1 items-center gap-2.5 rounded-[10px] border border-line-input bg-white px-4 shadow-input focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 sm:h-[52px] sm:gap-3 sm:rounded-xl sm:px-[18px]">
+                <label
+                    :class="isScrolled && 'max-md:shadow-card'"
+                    class="flex h-[45px] min-w-0 flex-1 items-center gap-2.5 rounded-[10px] border border-line-input bg-white px-4 shadow-input transition-shadow duration-500 ease-out focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20 sm:h-[52px] sm:gap-3 sm:rounded-xl sm:px-[18px]">
                     <span class="sr-only">Cari obat</span>
                     <img
                         src="{{ asset('images/catalog/icon-search-warm.svg') }}"
@@ -63,7 +76,7 @@
                 <button
                     type="submit"
                     aria-label="Cari"
-                    class="flex size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-brand transition hover:bg-brand-strong focus:outline-none focus:ring-2 focus:ring-brand/40 sm:size-[52px] sm:rounded-xl"
+                    class="hidden size-[45px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-brand md:flex transition hover:bg-brand-strong focus:outline-none focus:ring-2 focus:ring-brand/40 sm:size-[52px] sm:rounded-xl"
                 >
                     <img
                         src="{{ asset('images/catalog/icon-search-white.svg') }}"
