@@ -17,12 +17,14 @@
 
         <div
             aria-hidden="true"
-            class="pointer-events-none -mb-6 h-[220px] w-full select-none sm:-mb-8 sm:h-[300px] lg:absolute lg:-top-8 lg:right-0 lg:mb-0 lg:h-[380px] lg:w-[449px]"
+            class="pointer-events-none relative -mb-6 h-[215px] w-[449px] max-w-full shrink-0 self-center overflow-hidden select-none sm:-mb-8 lg:absolute lg:top-0 lg:right-[-5px] lg:mb-0 lg:h-full"
         >
             <img
                 src="{{ asset('images/catalog/procurement-illustration.png') }}"
                 alt=""
-                class="h-full w-full object-contain object-bottom lg:object-right"
+                class="absolute top-0 w-[505px]"
+                width="505"
+                height="505"
             >
         </div>
     </div>
