@@ -1,11 +1,3 @@
-@props([
-    'showPopularSearches' => true,
-])
-
-@php
-    $popularSearches = ['Paracetamol', 'Vitamin C', 'Obat Maag'];
-@endphp
-
 <header class="sticky top-0 z-30 overflow-hidden border-b border-line/60 bg-hero-bg">
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
         <img
@@ -83,24 +75,6 @@
                     >
                 </button>
             </div>
-
-            @if ($showPopularSearches)
-                <div class="flex flex-wrap items-center justify-center gap-2">
-                    <span class="text-[13px] leading-[1.2] text-ink-soft">
-                        Pencarian populer:
-                    </span>
-
-                    @foreach ($popularSearches as $keyword)
-                        <button
-                            type="button"
-                            @click="applyKeyword(@js($keyword), $el.form)"
-                            class="cursor-pointer rounded-full border border-line-chip bg-white/75 px-3 py-1.5 text-xs font-medium leading-[1.2] text-ink transition hover:border-brand hover:bg-white"
-                        >
-                            {{ $keyword }}
-                        </button>
-                    @endforeach
-                </div>
-            @endif
         </form>
     </div>
 </header>

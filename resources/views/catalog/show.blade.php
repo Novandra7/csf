@@ -1,6 +1,6 @@
 <x-layouts.app :title="$product->name">
     <div class="flex flex-col gap-10 bg-white pb-10">
-        <x-catalog.hero-search :show-popular-searches="false" />
+        <x-catalog.hero-search />
 
         <main class="mx-auto flex w-full max-w-[1440px] flex-col gap-6 px-8 md:px-20">
             <nav aria-label="Breadcrumb" class="overflow-x-auto text-sm leading-normal text-[#6b7280] md:text-md">
