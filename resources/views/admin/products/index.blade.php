@@ -49,7 +49,7 @@
                     >
                 </label>
 
-                <div class="grid grid-cols-2 gap-3 lg:flex">
+                <div class="grid grid-cols-2 gap-3 lg:flex [&>:last-child]:col-span-2">
                     <x-admin.select name="manufacturer" aria-label="Filter kelompok" class="lg:w-[200px]" @change="$el.form.requestSubmit()">
                         <option value="">Semua kelompok</option>
                         @foreach ($manufacturers as $manufacturer)
@@ -62,6 +62,12 @@
                         @foreach (StockLevel::cases() as $level)
                             <option value="{{ $level->value }}" @selected($level === $selectedStockLevel)>{{ $level->label() }}</option>
                         @endforeach
+                    </x-admin.select>
+
+                    <x-admin.select name="jenis" aria-label="Filter jenis obat" class="lg:w-[150px]" @change="$el.form.requestSubmit()">
+                        <option value="">Semua jenis</option>
+                        <option value="dot" @selected($selectedJenis === 'dot')>Dot</option>
+                        <option value="non-dot" @selected($selectedJenis === 'non-dot')>Non dot</option>
                     </x-admin.select>
                 </div>
             </form>

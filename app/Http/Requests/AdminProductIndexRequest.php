@@ -29,6 +29,7 @@ class AdminProductIndexRequest extends FormRequest
             'q' => ['nullable', 'string', 'max:100'],
             'manufacturer' => ['nullable', 'integer', 'exists:manufacturers,id'],
             'status' => ['nullable', Rule::enum(StockLevel::class)],
+            'jenis' => ['nullable', Rule::in(['dot', 'non-dot'])],
             'page' => ['nullable', 'integer', 'min:1'],
             'tambah' => ['nullable', 'boolean'],
         ];
@@ -54,5 +55,17 @@ class AdminProductIndexRequest extends FormRequest
     public function stockLevel(): ?StockLevel
     {
         return StockLevel::tryFrom((string) $this->validated('status', ''));
+    }
+
+    /**
+     * True for non-prescription ("non dot") products, false for prescription ones, null for both.
+     */
+    public function isNonDot(): ?bool
+    {
+        return match ($this->validated('jenis')) {
+            'non-dot' => true,
+            'dot' => false,
+            default => null,
+        };
     }
 }

@@ -21,6 +21,7 @@ class AdminProductController extends Controller
         $searchQuery = $request->searchQuery();
         $manufacturerId = $request->manufacturerId();
         $stockLevel = $request->stockLevel();
+        $isNonDot = $request->isNonDot();
 
         $products = Product::query()
             ->with('manufacturer')
@@ -33,6 +34,7 @@ class AdminProductController extends Controller
             })
             ->when($manufacturerId !== null, fn ($query) => $query->where('manufacturer_id', $manufacturerId))
             ->when($stockLevel !== null, fn ($query) => $query->whereStockLevel($stockLevel))
+            ->when($isNonDot !== null, fn ($query) => $query->where('is_non_dot', $isNonDot))
             ->orderBy('name')
             ->paginate(AdminProductIndexRequest::PER_PAGE)
             ->withQueryString();
@@ -49,6 +51,7 @@ class AdminProductController extends Controller
             'searchQuery' => $searchQuery,
             'selectedManufacturerId' => $manufacturerId,
             'selectedStockLevel' => $stockLevel,
+            'selectedJenis' => $request->validated('jenis'),
             'shouldOpenCreateForm' => $request->shouldOpenCreateForm(),
         ]);
     }

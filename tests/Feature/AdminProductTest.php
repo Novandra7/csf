@@ -13,12 +13,12 @@ beforeEach(function (): void {
     Storage::fake('public');
 });
 
-it('filters products by search query, manufacturer, and stock status', function (): void {
+it('filters products by search query, manufacturer, stock status, and dot type', function (): void {
     $ifars = Manufacturer::factory()->create(['name' => 'IFARS']);
     $sanbe = Manufacturer::factory()->create(['name' => 'SANBE']);
     Product::factory()->for($ifars)->create(['name' => 'ACDAT CR 5G', 'code' => '2733']);
     Product::factory()->for($ifars)->lowStock()->create(['name' => 'ACIFAR CR 5 GR']);
-    Product::factory()->for($sanbe)->create(['name' => 'EFLAGEN 25MG']);
+    Product::factory()->for($sanbe)->create(['name' => 'EFLAGEN 25MG', 'is_non_dot' => true]);
 
     $this->get(route('admin.products.index', ['q' => '2733']))
         ->assertSuccessful()
@@ -32,6 +32,17 @@ it('filters products by search query, manufacturer, and stock status', function 
     $this->get(route('admin.products.index', ['status' => 'low']))
         ->assertSee('ACIFAR CR 5 GR')
         ->assertDontSee('ACDAT CR 5G');
+
+    $this->get(route('admin.products.index', ['jenis' => 'non-dot']))
+        ->assertSee('EFLAGEN 25MG')
+        ->assertDontSee('ACDAT CR 5G');
+
+    $this->get(route('admin.products.index', ['jenis' => 'dot']))
+        ->assertSee('ACDAT CR 5G')
+        ->assertDontSee('EFLAGEN 25MG');
+
+    $this->get(route('admin.products.index', ['jenis' => 'resep']))
+        ->assertSessionHasErrors('jenis');
 });
 
 it('creates a product with an uploaded image', function (): void {
